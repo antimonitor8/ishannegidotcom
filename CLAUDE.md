@@ -9,7 +9,7 @@ Personal website of Ishan Negi, built as a record store. Static site, no build s
 - `og.jpg` — 1200×630 link-preview image. `404.html` — not-found page.
 
 ## Rules the owner has set
-- **Staff Picks** (`PICKS`): always exactly 10 articles. New ones go on top, the oldest drop off the bottom.
+- **Staff Picks** is ONE section: a cork board (`#staff-picks`, `.board`) holding "Reading" (`PICKS`) and "On rotation" (the albums). Keep them together. `PICKS` is always exactly 10 articles: new ones go on top, the oldest drop off the bottom.
 - **Fuel** figure is "$450M+" everywhere.
 - The **desktop liner-notes box must be exactly the turntable's height**. Fit content by compacting, never by growing the box.
 - The **shelf never shifts** when a record is picked; the playing record gets a "Now playing" tab and the others dim.

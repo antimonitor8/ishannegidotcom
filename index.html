@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rammetto+One&family=Nunito+Sans:opsz,wght@6..12,400..800&family=Courier+Prime:wght@400;700&family=Kalam:wght@400;700&display=swap">
 <style>
-/* Layout: shop sign → stage (record pile left, turntable + liner notes right) → shop floor (staff picks, in-store, new arrivals) → receipt.
+/* Layout: shop sign → stage (record pile left, turntable + liner notes right) → shop floor (new arrivals, staff picks board = reading + on rotation) → receipt.
    One committed look, "Listening Booth": cork walls, teak shelves, lamp-orange labels, oxblood accents. */
 :root {
   /* Listening Booth: cork pin-board walls, teak cabinets, warm orange lamp light, blue push-pins */
@@ -230,6 +230,22 @@ button { font: inherit; color: inherit; }
 @keyframes eq { 0%,100% { height: 30%; } 50% { height: 100%; } }
 .lp b { font-size: 1rem; } .lp span { color: var(--mut); font-size: .85rem; }
 
+/* staff picks board: reading + on rotation pinned to one cork board */
+.board { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); gap: 28px; background: linear-gradient(rgba(230,203,164,.8), rgba(230,203,164,.8)), var(--grain), var(--wall); border: 12px solid var(--walnut); border-radius: 6px; padding: 22px 24px 26px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18), inset 0 2px 14px rgba(0,0,0,.18), 0 14px 34px rgba(0,0,0,.45); color: var(--ink); }
+.board > * { min-width: 0; }
+.board-spin { border-left: 2px dashed var(--rule); padding-left: 28px; }
+.board-label { display: inline-block; margin: 0 0 16px; padding: 2px 14px; font: 700 1.3rem var(--hand); color: var(--ink); background: rgba(253,248,239,.82); box-shadow: 0 1px 3px rgba(0,0,0,.15); transform: rotate(-1.5deg); }
+.board-spin .board-label { transform: rotate(1.2deg); }
+.board .picks { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.board .pick { box-shadow: 0 3px 8px rgba(0,0,0,.18); padding: 12px 14px 14px; }
+.board .pick .ttl { font-size: 1.12rem; }
+.board .pick .src { font-size: .62rem; }
+.board .instore { grid-template-columns: none; gap: 14px; }
+.board .lp { grid-template-columns: 92px minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: center; background: var(--card); padding: 8px; border-radius: 3px; box-shadow: 0 3px 8px rgba(0,0,0,.18); }
+.board .lp .art { grid-row: span 2; }
+.board .lp b { align-self: end; line-height: 1.2; } .board .lp span { align-self: start; }
+.board .lp:nth-child(2) { transform: rotate(.6deg); } .board .lp:nth-child(3) { transform: rotate(-.5deg); }
+
 .singles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 .single { display: block; text-decoration: none; color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; padding: 12px; transition: transform .2s, box-shadow .2s; }
 .single:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
@@ -307,11 +323,15 @@ button { font: inherit; color: inherit; }
   .notes li button { width: auto; grid-template-columns: auto auto; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px; white-space: nowrap; }
   .notes li .m { display: none; }
   .notes .detail { padding: 16px; }
-  .picks { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-inline: -16px; padding: 12px 16px 18px; scrollbar-width: none; }
+  .board { grid-template-columns: 1fr; gap: 18px; border-width: 8px; padding: 14px 14px 18px; }
+  .board-spin { border-left: 0; padding-left: 0; border-top: 2px dashed var(--rule); padding-top: 16px; }
+  .board-label { font-size: 1.15rem; margin-bottom: 6px; }
+  .board .picks { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -6px; padding: 10px 6px 12px; scrollbar-width: none; }
   .picks::-webkit-scrollbar { display: none; }
   .pick { flex: 0 0 72%; scroll-snap-align: start; }
-  .instore { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .lp b { font-size: .8rem; line-height: 1.25; } .lp span { font-size: .74rem; }
+  .board .instore { gap: 10px; margin-top: 8px; }
+  .board .lp { grid-template-columns: 64px minmax(0, 1fr); }
+  .lp b { font-size: .9rem; } .lp span { font-size: .8rem; }
   .aisle h2 small { flex-basis: 100%; }
 }
 /* desktop: records in one row on the shelf, turntable and liner notes side by side underneath — one screen */
@@ -365,14 +385,14 @@ html[data-bg] .bgphoto { display: block; }
 html[data-bg] body::before { z-index: 1; opacity: .12; }
 html[data-bg] .shop { z-index: 2; max-width: 1236px; }
 html[data-bg="open"] .bgphoto::after { background: linear-gradient(180deg, rgba(18,11,6,.66), rgba(18,11,6,.58) 40%, rgba(18,11,6,.66)); }
-html[data-bg="open"] .sign, html[data-bg="open"] .tag, html[data-bg="open"] #pileHint, html[data-bg="open"] .aisle > h2, html[data-bg="open"] .lp { --ink: #f6ead6; --mut: #e2cfb4; --tomato: #ffc56a; color: var(--ink); }
+html[data-bg="open"] .sign, html[data-bg="open"] .tag, html[data-bg="open"] #pileHint, html[data-bg="open"] .aisle > h2 { --ink: #f6ead6; --mut: #e2cfb4; --tomato: #ffc56a; color: var(--ink); }
 html[data-bg="open"] .sign { border-bottom-color: rgba(246,234,214,.6); }
 html[data-bg="open"] .sign h1 { text-shadow: 0 2px 18px rgba(0,0,0,.45); }
 html[data-bg="open"] .logo { --ink: #2a1d12; --tomato: #96291a; }
 html[data-bg="open"] .sign .sound { --ink: #2a1d12; color: var(--ink); }
 html[data-bg="open"] .slot.on-deck .tag b { color: #ffc56a; }
 html[data-bg="open"] .aisle h2 .divider { background: #f0a030; color: #2a1d12; }
-html[data-bg="open"] .single, html[data-bg="open"] .pick { box-shadow: 0 10px 28px rgba(0,0,0,.4); }
+html[data-bg="open"] .single { box-shadow: 0 10px 28px rgba(0,0,0,.4); }
 html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
 @media (max-width: 860px) {
   .bgphoto { background-image: url(media/bg/store-sm.jpg); }
@@ -440,20 +460,19 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
       </div>
     </section>
 
-    <section class="aisle">
-      <h2><span class="divider">Staff picks</span> Things I've been reading</h2>
-      <div class="picks" id="picks"></div>
-    </section>
-
-    <section class="aisle">
-      <h2><span class="divider">Now playing in store</span> <small>Albums on rotation this week.</small></h2>
-      <div class="instore">
-        <a class="lp" href="https://open.spotify.com/album/3zOh4n2WhCxwwDkuET0i4G" target="_blank" rel="noopener"><div class="art"><img src="media/albums/3zOh4n2WhCxwwDkuET0i4G.jpg" alt="The Second Coming Was a Moonrise album cover" loading="lazy"><div class="eq"><i></i><i></i><i></i></div></div><b>The Second Coming Was a Moonrise</b><span>Hammock</span></a>
-        <a class="lp" href="https://open.spotify.com/album/47qRIlDca3KNMA0WZMtIXR" target="_blank" rel="noopener"><div class="art"><img src="media/albums/47qRIlDca3KNMA0WZMtIXR.jpg" alt="A Pale White Dot album cover" loading="lazy"></div><b>A Pale White Dot</b><span>Periphery</span></a>
-        <a class="lp" href="https://open.spotify.com/album/2MXbogUzgPsmxij4TSZp9Z" target="_blank" rel="noopener"><div class="art"><img src="media/albums/2MXbogUzgPsmxij4TSZp9Z.jpg" alt="Gestalt album cover" loading="lazy"></div><b>Gestalt</b><span>supernowhere</span></a>
+    <section class="aisle" id="staff-picks">
+      <h2><span class="divider">Staff picks</span> What I'm reading and playing <small>Updated every week.</small></h2>
+      <div class="board">
+        <div class="board-read"><h3 class="board-label">Reading</h3><div class="picks" id="picks"></div></div>
+        <div class="board-spin"><h3 class="board-label">On rotation</h3>
+        <div class="instore">
+          <a class="lp" href="https://open.spotify.com/album/3zOh4n2WhCxwwDkuET0i4G" target="_blank" rel="noopener"><div class="art"><img src="media/albums/3zOh4n2WhCxwwDkuET0i4G.jpg" alt="The Second Coming Was a Moonrise album cover" loading="lazy"><div class="eq"><i></i><i></i><i></i></div></div><b>The Second Coming Was a Moonrise</b><span>Hammock</span></a>
+          <a class="lp" href="https://open.spotify.com/album/47qRIlDca3KNMA0WZMtIXR" target="_blank" rel="noopener"><div class="art"><img src="media/albums/47qRIlDca3KNMA0WZMtIXR.jpg" alt="A Pale White Dot album cover" loading="lazy"></div><b>A Pale White Dot</b><span>Periphery</span></a>
+          <a class="lp" href="https://open.spotify.com/album/2MXbogUzgPsmxij4TSZp9Z" target="_blank" rel="noopener"><div class="art"><img src="media/albums/2MXbogUzgPsmxij4TSZp9Z.jpg" alt="Gestalt album cover" loading="lazy"></div><b>Gestalt</b><span>supernowhere</span></a>
+        </div>
+        </div>
       </div>
     </section>
-
 
     <section class="aisle" style="display:grid">
       <div class="receipt" aria-label="Contact">
