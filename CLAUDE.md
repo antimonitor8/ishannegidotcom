@@ -1,0 +1,22 @@
+# ishannegi.com — handover notes
+
+Personal website of Ishan Negi, built as a record store. Static site, no build step, hosted on GitHub Pages from `main` (root). Custom domain in `CNAME`.
+
+## Files
+- `index.html` — the whole site: HTML, CSS and vanilla JS in one file. Content lives in the `RECORDS` and `PICKS` arrays near the top of the script.
+- `covers/` — the four record covers (EXIF/GPS stripped).
+- `media/interests`, `media/books`, `media/albums`, `media/apps`, `media/music` — gallery images, app screenshots and the looping record music (Pixabay licence, no attribution needed).
+- `og.jpg` — 1200×630 link-preview image. `404.html` — not-found page.
+
+## Rules the owner has set
+- **Staff Picks** (`PICKS`): always exactly 10 articles. New ones go on top, the oldest drop off the bottom.
+- **Fuel** figure is "$450M+" everywhere.
+- The **desktop liner-notes box must be exactly the turntable's height**. Fit content by compacting, never by growing the box.
+- The **shelf never shifts** when a record is picked; the playing record gets a "Now playing" tab and the others dim.
+- Music is **muted by default**; visitors unmute. Never show artist/song credits for the music.
+- Look is final: **"Listening Booth"** (cork walls, teak shelf, lamp-orange labels, oxblood accents; Rammetto One / Nunito Sans / Courier Prime / Kalam). The turntable is modelled on a walnut-and-black all-in-one deck.
+- Strip EXIF/GPS from any photo before adding it.
+- About Me sits on the deck (not playing) when the page opens. Deep links: `#about`, `#work`, `#greatest-hits`, `#interests`.
+
+## Changing the site
+Edit `index.html`, check it on desktop and an iPhone-sized viewport, then commit and push to `main`. Pages redeploys in about a minute. Keep these notes up to date in the same commit as any product change.

@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ishan Negi · Records</title>
+<meta name="description" content="Ishan Negi: strategy, partnerships and operations. Currently at FPV Labs, a physical AI infrastructure provider. Previously Fuel Labs and Polygon. Browse the record store.">
+<meta name="theme-color" content="#e6cba4">
+<link rel="canonical" href="https://ishannegi.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ishannegi.com/">
+<meta property="og:title" content="Ishan Negi · Records">
+<meta property="og:description" content="Pick a record, drop the needle. Work, key projects and personal interests, told as a record store.">
+<meta property="og:image" content="https://ishannegi.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@xIN_8">
+<meta name="twitter:title" content="Ishan Negi · Records">
+<meta name="twitter:description" content="Pick a record, drop the needle. Work, key projects and personal interests, told as a record store.">
+<meta name="twitter:image" content="https://ishannegi.com/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='99' fill='%23141414'/%3E%3Ccircle cx='100' cy='100' r='70' fill='%23f0a030'/%3E%3Ctext x='100' y='118' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='54' fill='%2396291a'%3EIN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rammetto+One&family=Nunito+Sans:opsz,wght@6..12,400..800&family=Courier+Prime:wght@400;700&family=Kalam:wght@400;700&display=swap">
+<style>
+/* Layout: shop sign → stage (record pile left, turntable + liner notes right) → shop floor (staff picks, in-store, new arrivals) → receipt.
+   One committed look, "Listening Booth": cork walls, teak shelves, lamp-orange labels, oxblood accents. */
+:root {
+  /* Listening Booth: cork pin-board walls, teak cabinets, warm orange lamp light, blue push-pins */
+  --wall: #e6cba4; --wall-2: #d9b98e; --ink: #2a1d12; --mut: #56412f; --rule: #cfae80;
+  --walnut: #6b4226; --walnut-2: #7f5232; --tomato: #96291a; --mustard: #f0a030; --paper: #fdf8ef; --vinyl: #141414;
+  --body: "Nunito Sans", system-ui, sans-serif;
+  --mono: "Courier Prime", ui-monospace, monospace;
+  --hand: "Kalam", cursive;
+  --display: "Rammetto One", Georgia, serif; --d-weight: 400; --d-stretch: 100%; --d-case: none; --d-track: -.01em;
+  --head: var(--body); --receipt-font: "Rammetto One", serif; --receipt-ink: #96291a;
+  --card: #fffdf6; --pick-b: #3b6ea5; --pick-c: #c4452a; --knob: #fdf1dc; --grain-o: .34; --fs: 16px;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--wall); color: var(--ink); font-family: var(--body); font-size: var(--fs); line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0; background-image: var(--grain); opacity: var(--grain-o); pointer-events: none; z-index: 0; }
+.shop { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--tomato); outline-offset: 3px; border-radius: 4px; }
+.mono { font-family: var(--mono); }
+.kicker { font: 500 .72rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mut); }
+
+/* ---------- sign ---------- */
+/* header: a turning record label as the logo, the name set bold and condensed beside it, like a label prints the artist */
+.sign { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "lab name snd" "lab sub snd" "lab p snd"; column-gap: 28px; align-items: center; padding-bottom: 20px; border-bottom: 2px solid var(--ink); }
+.logo { grid-area: lab; width: 150px; aspect-ratio: 1; filter: drop-shadow(0 10px 18px rgba(0,0,0,.18)); }
+.logo svg { width: 100%; height: 100%; display: block; animation: spin 24s linear infinite; }
+.playing .logo svg { animation-duration: 3.6s; }
+.sign h1 { grid-area: name; align-self: end; margin: 0; font-family: var(--display); font-weight: var(--d-weight); font-stretch: var(--d-stretch); text-transform: var(--d-case); letter-spacing: var(--d-track); font-size: clamp(2.5rem, 6.5vw, 5.2rem); line-height: .88; letter-spacing: -.01em; }
+.sign .sub { grid-area: sub; font: 500 .74rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--tomato); margin-top: 10px; }
+.sign p { grid-area: p; align-self: start; margin: 8px 0 0; color: var(--mut); max-width: 46ch; }
+.sign .sound { grid-area: snd; align-self: start; }
+.sound { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-weight: 600; font-size: .85rem; }
+.sound[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.sound svg { width: 16px; height: 16px; }
+
+/* ---------- stage ---------- */
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: "pile deck" "notes notes"; gap: 32px; margin-top: 22px; align-items: start; }
+.pile-wrap { grid-area: pile; min-width: 0; } .deck-wrap { grid-area: deck; min-width: 0; } .notes { grid-area: notes; }
+
+
+.hint { font: 500 .8rem var(--mono); color: var(--mut); margin: 0 0 6px; }
+
+/* display wall: sleeves face-out on two walnut ledges, each with a shop tag */
+.pile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 34px; padding: 10px 14px 0; }
+.slot { position: relative; display: grid; justify-items: center; align-content: start; min-width: 0; }
+.ledge { width: calc(100% + 34px); height: 12px; margin-top: -4px; border-radius: 2px; position: relative; z-index: 3;
+  background: linear-gradient(180deg, var(--walnut-2), var(--walnut)); box-shadow: 0 8px 10px -4px rgba(40,25,15,.45), inset 0 1px 0 rgba(255,255,255,.18); }
+.tag { margin-top: 24px; display: grid; justify-items: center; gap: 1px; text-align: center; }
+.tag b { font-weight: 600; font-size: 1rem; letter-spacing: -.005em; }
+.tag span { font: 500 .66rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mut); }
+/* the playing record: others dim, it gets a gold "Now playing" tab hanging off its ledge (no layout shift) */
+.slot.on-deck .ledge::after, .slot.cued .ledge::after { content: "Now playing"; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); white-space: nowrap; background: var(--mustard); color: var(--ink); font: 500 .6rem var(--mono); letter-spacing: .14em; text-transform: uppercase; padding: 3px 10px 4px; border-radius: 0 0 5px 5px; box-shadow: 0 3px 5px rgba(0,0,0,.15); }
+.slot.on-deck .tag b { color: var(--walnut); }
+.slot.cued .ledge::after { content: "On the deck"; background: var(--paper); box-shadow: inset 0 0 0 1px var(--ink); }
+.sleeve { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: grab; transform-origin: 50% 100%; transform: perspective(900px) rotateX(5deg); transition: transform .35s cubic-bezier(.2,.8,.2,1), filter .35s, opacity .35s; touch-action: none; user-select: none; -webkit-user-select: none; filter: drop-shadow(0 6px 8px rgba(0,0,0,.18)); }
+.sleeve:hover, .sleeve:focus-visible { transform: perspective(900px) rotateX(0) translateY(-10px); z-index: 20; filter: drop-shadow(0 18px 20px rgba(0,0,0,.25)); }
+.sleeve.dragging { cursor: grabbing; transition: none; z-index: 50; filter: drop-shadow(0 30px 30px rgba(0,0,0,.35)); }
+.playing .slot:not(.on-deck) .sleeve { opacity: .55; filter: saturate(.45) drop-shadow(0 6px 8px rgba(0,0,0,.12)); }
+.playing .slot:not(.on-deck) .sleeve:hover, .playing .slot:not(.on-deck) .sleeve:focus-visible { opacity: 1; filter: drop-shadow(0 18px 20px rgba(0,0,0,.25)); }
+.playing .slot:not(.on-deck) .tag { opacity: .6; }
+.sleeve .cover { position: absolute; inset: 0; border-radius: 3px; overflow: hidden; background-size: cover; background-position: center; box-shadow: 0 6px 14px rgba(0,0,0,.25), inset 0 0 0 1px rgba(0,0,0,.08); }
+.sleeve .cover::before { content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: .35; mix-blend-mode: multiply; }
+.sleeve .cover::after { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(circle at 50% 50%, transparent 38%, rgba(255,255,255,.10) 39%, transparent 41%),
+  radial-gradient(260px circle at var(--mx, 30%) var(--my, 20%), rgba(255,255,255,.38), transparent 45%); mix-blend-mode: soft-light; }
+.sleeve .peek { position: absolute; top: 4%; right: 4%; width: 92%; aspect-ratio: 1; border-radius: 50%; background: repeating-radial-gradient(circle, #121212 0 2px, #202020 2px 3px); z-index: -1; transition: right .4s cubic-bezier(.2,.8,.2,1); }
+.sleeve:hover .peek, .sleeve:focus-visible .peek { right: -20%; }
+.sticker { position: absolute; top: -8px; right: -8px; width: 50px; height: 50px; border-radius: 50%; background: var(--mustard); color: var(--ink); display: grid; place-content: center; text-align: center; font: 700 .55rem/1.1 var(--body); text-transform: uppercase; letter-spacing: .04em; transform: rotate(14deg); box-shadow: 0 2px 4px rgba(0,0,0,.25); z-index: 2; }
+
+/* turntable */
+.deck-wrap { display: grid; gap: 18px; }
+/* turntable modelled on a walnut-framed, all-in-one deck: walnut case, matte black top plate, black platter,
+   carbon tonearm with a green cartridge, and a speaker grille on the front with a little display and a volume knob */
+.deck { position: relative; width: 100%; border-radius: 9px; padding-bottom: 2.6%; background:
+  linear-gradient(160deg, rgba(255,255,255,.14), transparent 35%),
+  repeating-linear-gradient(91deg, #6b4227 0 5px, #5a361f 5px 6px, #774b2d 6px 11px, #633c23 11px 13px);
+  box-shadow: 0 22px 40px rgba(30,20,10,.32), inset 0 2px 0 rgba(255,255,255,.18), inset 0 -3px 0 rgba(0,0,0,.3); }
+.plinth { position: relative; aspect-ratio: 1.3; }
+.plinth::before { content: ""; position: absolute; inset: 4.5% 4.5% 2.5%; border-radius: 3px; background: radial-gradient(120% 90% at 30% 20%, #262626, #161616 70%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05), inset 0 2px 6px rgba(0,0,0,.6); }
+.tt-front { position: relative; margin: 0 4.5%; aspect-ratio: 9; border-top: 2px solid #b7b4ae; border-radius: 0 0 2px 2px; display: flex; align-items: center; gap: 3%; padding-left: 9%;
+  background: radial-gradient(circle, #2b2b2b 0 .7px, transparent 1px) 0 0 / 4px 4px, #151515; box-shadow: inset 0 3px 6px rgba(0,0,0,.6); }
+.lcd { font: 500 .62rem var(--mono); letter-spacing: .08em; color: #a7f0bd; text-shadow: 0 0 6px rgba(120,255,160,.45); background: #08110c; border: 1px solid #3a3a3a; border-radius: 2px; padding: 3px 8px; max-width: 58%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; }
+.knob { height: 58%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #6a6a6a, #1a1a1a 62%); box-shadow: 0 1px 3px rgba(0,0,0,.8), inset 0 0 0 1px rgba(255,255,255,.08); }
+.deck.drop { outline: 3px dashed var(--mustard); outline-offset: 6px; }
+.platter { position: absolute; left: 6%; top: 8%; width: 66%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #c9c9c9 0 1.3%, #1b1b1b 1.6% 30%, #202020 30.5% 83%, #0c0c0c 84% 86.5%, #232323 87% 100%); box-shadow: inset 0 0 0 2px #0a0a0a, 0 6px 14px rgba(0,0,0,.6); }
+.platter::after { content: "DROP A RECORD HERE"; position: absolute; inset: 0; display: grid; place-content: center; font: 500 .7rem var(--mono); letter-spacing: .14em; color: #6f6f6f; }
+/* picture disc: the cover photo fills the whole record, with grooves, a dark rim and a sheen on top */
+.disc { position: absolute; inset: 2%; border-radius: 50%; background-color: #111; background-size: cover; background-position: center; box-shadow: 0 2px 8px rgba(0,0,0,.6), inset 0 0 0 6px rgba(10,10,10,.85); z-index: 1; overflow: hidden; }
+.disc::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background:
+  repeating-radial-gradient(circle, rgba(0,0,0,.16) 0 1px, transparent 1px 3px),
+  radial-gradient(circle, transparent 0 15%, rgba(0,0,0,.35) 15.5% 16.5%, transparent 17% 92%, rgba(0,0,0,.55) 97%); }
+.disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, transparent 0 30deg, rgba(255,255,255,.22) 45deg, transparent 60deg 200deg, rgba(255,255,255,.16) 215deg, transparent 230deg); mix-blend-mode: screen; }
+.disc .lbl { position: absolute; inset: 44%; border-radius: 50%; background: radial-gradient(circle, #ddd 0 22%, #999 26%, rgba(255,255,255,.0) 30%), rgba(251,248,241,.88); box-shadow: 0 0 0 2px var(--mustard), 0 1px 3px rgba(0,0,0,.5); z-index: 1; }
+.disc.spin { animation: spin 1.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.arm { position: absolute; right: 9%; top: 9%; width: 13%; aspect-ratio: 1; z-index: 3; }
+.arm .base { position: absolute; inset: 8%; border-radius: 20%; background: linear-gradient(145deg, #3c3c3c, #121212 70%); box-shadow: 0 3px 7px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.12); }
+.arm .cw { position: absolute; left: -5px; right: -5px; top: -11%; height: 9%; border-radius: 5px; background: linear-gradient(90deg, #0e0e0e, #474747 45%, #0e0e0e); box-shadow: 0 2px 5px rgba(0,0,0,.6); }
+.arm .rod { position: absolute; left: calc(50% - 4px); top: 50%; width: 8px; height: 420%; transform-origin: 50% 0; transform: rotate(var(--arm, 8deg)); transition: transform .9s cubic-bezier(.3,.7,.2,1); }
+.arm .rod::before { content: ""; position: absolute; inset: 0 2px 16% 2px; border-radius: 4px; background: linear-gradient(90deg, #121212, #4a4a4a 50%, #121212); }
+.arm .rod::after { content: ""; position: absolute; left: -7px; bottom: 0; width: 22px; height: 18%; border-radius: 4px; background: linear-gradient(180deg, #2b2b2b 0 70%, #31b05a 70% 100%); box-shadow: 0 2px 4px rgba(0,0,0,.6); width: 18px; left: -5px; transform: rotate(-24deg); transform-origin: 50% 0; }
+.controls { margin-left: auto; padding-right: 2.5%; display: flex; align-items: center; gap: 10px; }
+.rpm { display: flex; gap: 6px; }
+.rpm span { font: 500 .62rem var(--mono); color: #e9dccb; border: 1px solid rgba(233,220,203,.5); border-radius: 3px; padding: 2px 5px; }
+.rpm span.on { background: var(--mustard); color: var(--ink); border-color: var(--mustard); }
+.eject { white-space: nowrap; color: #1c2220; font: 600 .78rem var(--body); background: var(--knob); border: 0; border-radius: 6px; padding: 7px 12px; cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.eject:disabled { opacity: .4; cursor: default; }
+.deck.cued .disc { cursor: pointer; }
+.arm { pointer-events: none; }
+.cue-play { position: absolute; z-index: 6; left: 39%; top: 51%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px; font: 600 .9rem var(--body); color: #fff; background: var(--tomato); border: 0; border-radius: 999px; padding: 10px 18px 10px 14px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.35); animation: cuepulse 2.4s ease-in-out infinite; }
+.cue-play svg { width: 14px; height: 14px; }
+@keyframes cuepulse { 0%, 100% { transform: translate(-50%, -50%); } 50% { transform: translate(-50%, -50%) scale(1.07); } }
+.led { width: 9px; height: 9px; border-radius: 50%; background: #4a2018; box-shadow: inset 0 1px 1px rgba(0,0,0,.5); }
+.led.on { background: #ff5a36; box-shadow: 0 0 8px #ff5a36; }
+
+/* liner notes: full width under the stage so media has room */
+.notes { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; box-shadow: 5px 5px 0 var(--ink); display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); min-height: 300px; }
+.notes .detail { max-width: 820px; }
+.notes .detail p { max-width: 62ch; }
+
+/* interest media */
+.vid { width: 100%; aspect-ratio: 848 / 592; border-radius: 6px; background: #000; display: block; margin-top: 4px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px; margin-top: 6px; }
+.cards figure { margin: 0; display: grid; gap: 6px; }
+.cards img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; box-shadow: 0 3px 8px rgba(0,0,0,.18); background: #fff; }
+.cards img.contain { object-fit: contain; padding: 14px; }
+.cards figcaption { font-size: .82rem; font-weight: 600; line-height: 1.2; }
+.albums { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 14px; margin-top: 6px; }
+.albums figure { margin: 0; display: grid; gap: 6px; }
+.albums img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 2px; box-shadow: 0 4px 10px rgba(0,0,0,.22); transition: transform .25s; }
+.albums figure:hover img { transform: translateY(-3px) rotate(-1deg); }
+.albums figcaption { font-size: .8rem; line-height: 1.25; } .albums figcaption b { display: block; font-size: .84rem; }
+.books { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 16px 12px; margin-top: 8px; padding: 0 4px 14px; border-bottom: 10px solid var(--walnut); box-shadow: 0 6px 8px -6px rgba(0,0,0,.4); }
+.books a { display: block; transition: transform .2s; } .books a:hover { transform: translateY(-6px); }
+.books img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 2px 4px 4px 2px; box-shadow: inset 4px 0 6px rgba(0,0,0,.25), 0 4px 8px rgba(0,0,0,.25); display: block; }
+.roles { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 12px; border-left: 2px solid var(--rule); padding-left: 14px; }
+.roles b { display: block; font-weight: 600; } .roles span { font: .78rem var(--mono); color: var(--mut); }
+.more { display: inline-block; margin-top: 14px; font: 500 .8rem var(--mono); color: var(--tomato); }
+.notes .tracks { border-right: 1.5px solid var(--ink); padding: 16px 0; min-width: 0; }
+.notes h2 { font-size: 1.25rem; margin: 0 18px 2px; line-height: 1.15; }
+.notes .kicker { margin: 0 18px 12px; display: block; }
+.notes ol { list-style: none; margin: 0; padding: 0; }
+.listen { display: inline-flex; align-items: center; gap: 8px; margin: 0 18px 12px; padding: 7px 14px 7px 11px; border-radius: 999px; border: 0; background: var(--tomato); color: #fff; font: 600 .8rem var(--body); cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.25); animation: nudge 2.4s ease-in-out 1s 2; }
+.listen svg { width: 16px; height: 16px; flex: none; }
+.listen[aria-pressed="true"] { background: transparent; color: var(--ink); border: 1px solid var(--rule); box-shadow: none; animation: none; }
+@keyframes nudge { 0%, 100% { transform: none; } 45% { transform: scale(1.06); } 55% { transform: scale(.98); } }
+.notes .np { display: flex; align-items: flex-end; gap: 2px; margin: -4px 18px 12px; font: 500 .72rem var(--mono); color: var(--tomato); }
+.notes .np i { width: 3px; height: 10px; background: currentColor; margin-right: 1px; animation: eq 1s ease-in-out infinite; }
+.notes .np i:nth-child(2) { animation-delay: -.4s; } .notes .np i:nth-child(3) { animation-delay: -.7s; margin-right: 8px; }
+.notes li button { width: 100%; text-align: left; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 6px; padding: 8px 18px; background: none; border: 0; cursor: pointer; align-items: baseline; }
+.notes li button:hover { background: var(--wall); }
+.notes li button[aria-current="true"] { background: var(--ink); color: var(--paper); }
+.notes li button[aria-current="true"] .n { color: var(--mustard); }
+.notes li .n { font: .75rem var(--mono); color: var(--mut); }
+.notes li .t { font-weight: 600; font-size: .92rem; }
+.notes li .m { display: block; font: .72rem var(--mono); color: inherit; opacity: .7; font-weight: 400; }
+.notes li.hidden-track button { opacity: .45; font-style: italic; }
+.notes .detail { padding: 18px 22px; min-width: 0; }
+.notes .detail h3 { margin: 0 0 4px; font-size: 1.15rem; text-wrap: balance; }
+.notes .detail .metric { font: 500 .8rem var(--mono); color: var(--tomato); margin-bottom: 10px; display: block; }
+.notes .detail p { margin: 0 0 10px; }
+.notes .empty { padding: 28px; display: grid; place-content: center; text-align: center; color: var(--mut); grid-column: 1 / -1; }
+.notes .empty b { font-family: var(--hand); font-size: 1.7rem; color: var(--ink); font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.chips span { font-size: .8rem; border: 1px solid var(--rule); border-radius: 999px; padding: 2px 10px; background: #fff; }
+.draft { border: 1px dashed var(--tomato); color: var(--tomato); font: .68rem var(--mono); padding: 1px 6px; border-radius: 3px; white-space: nowrap; }
+
+/* ---------- shop floor ---------- */
+.floor { margin-top: 64px; display: grid; gap: 52px; }
+.floor > * { min-width: 0; }
+.aisle h2 { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 18px; font-size: 1.5rem; }
+.aisle h2 .divider { font: 700 .8rem var(--body); background: var(--ink); color: var(--paper); padding: 4px 10px 4px 10px; border-radius: 4px 4px 0 0; letter-spacing: .08em; text-transform: uppercase; }
+.aisle h2 small { font: 400 .85rem var(--body); color: var(--mut); }
+
+.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
+.pick { display: block; text-decoration: none; color: var(--ink); background: var(--card); padding: 14px 16px 16px; border-top: 10px solid var(--mustard); box-shadow: 0 3px 8px rgba(0,0,0,.12); transform: rotate(var(--t, -1deg)); transition: transform .2s; }
+.pick:nth-child(3n) { --t: 1.2deg; border-top-color: var(--pick-c); }
+.pick:nth-child(3n+2) { --t: -.4deg; border-top-color: var(--pick-b); }
+.pick:hover { transform: rotate(0) translateY(-3px); }
+.pick .src { font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--mut); }
+.pick .ttl { font-family: var(--hand); font-weight: 700; font-size: 1.45rem; line-height: 1.05; margin-top: 6px; display: block; }
+
+.instore { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.lp { text-decoration: none; color: var(--ink); display: grid; gap: 8px; }
+.lp .art { aspect-ratio: 1; border-radius: 3px; position: relative; overflow: hidden; box-shadow: 0 6px 14px rgba(0,0,0,.2); }
+.lp .art::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: .4; mix-blend-mode: overlay; }
+.lp .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.lp:hover .art img { transform: scale(1.04); }
+.lp .eq { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 3px; align-items: end; height: 18px; z-index: 1; }
+.lp .eq i { width: 4px; background: #fff; animation: eq 1s ease-in-out infinite; }
+.lp .eq i:nth-child(2) { animation-delay: -.4s; } .lp .eq i:nth-child(3) { animation-delay: -.7s; }
+@keyframes eq { 0%,100% { height: 30%; } 50% { height: 100%; } }
+.lp b { font-size: 1rem; } .lp span { color: var(--mut); font-size: .85rem; }
+
+.singles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.single { display: block; text-decoration: none; color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; padding: 12px; transition: transform .2s, box-shadow .2s; }
+.single:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+.seven { height: 88%; aspect-ratio: 1; border-radius: 50%; background: repeating-radial-gradient(circle, #111 0 1.5px, #1d1d1d 1.5px 3px); position: relative; }
+.seven::after { content: ""; position: absolute; inset: 30%; border-radius: 50%; background: var(--c, var(--tomato)); box-shadow: inset 0 0 0 12px rgba(0,0,0,.08); }
+.seven::before { content: ""; position: absolute; inset: 44%; border-radius: 50%; background: var(--paper); z-index: 1; }
+.single .art { position: relative; aspect-ratio: 4 / 3; margin: 0 34px 14px 0; }
+.single .art img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border: 1.5px solid var(--ink); border-radius: 3px; box-shadow: 3px 3px 0 rgba(0,0,0,.18); background: #fff; }
+.single .seven { position: absolute; top: 6%; right: -34px; z-index: 0; transition: right .35s; }
+.single:hover .seven { right: -50px; animation: spin 1.3s linear infinite; }
+.single b { display: block; font-size: 1.05rem; }
+.single span { font-size: .87rem; color: var(--mut); }
+.single em { font: normal .7rem var(--mono); color: var(--tomato); display: block; margin-top: 4px; }
+
+/* receipt */
+.receipt { justify-self: center; width: min(340px, 100%); background: #fff; padding: 22px 22px 30px; font: .82rem/1.6 var(--mono); color: #222; box-shadow: 0 8px 20px rgba(0,0,0,.15); position: relative;
+  -webkit-mask: linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat, radial-gradient(circle at 50% 0, transparent 6px, #000 6.5px) bottom/14px 10px repeat-x;
+          mask: linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat, radial-gradient(circle at 50% 0, transparent 6px, #000 6.5px) bottom/14px 10px repeat-x; }
+.receipt h3 { font-family: var(--receipt-font); font-weight: 600; color: var(--receipt-ink); text-align: center; font-size: 1.35rem; letter-spacing: .1em; text-transform: uppercase; margin: 0; }
+.receipt .c { text-align: center; color: #666; }
+.receipt hr { border: 0; border-top: 1px dashed #999; margin: 10px 0; }
+.receipt .ln { display: flex; justify-content: space-between; gap: 10px; }
+.receipt .ln span:last-child { text-align: right; }
+.receipt a { color: inherit; text-underline-offset: 2px; user-select: all; }
+.receipt a:hover { color: var(--tomato); }
+.receipt .copy { font: .72rem var(--mono); background: none; border: 1px dashed #999; border-radius: 3px; padding: 1px 6px; cursor: pointer; color: #444; }
+.receipt .bar { height: 38px; margin-top: 14px; background: repeating-linear-gradient(90deg, #222 0 2px, transparent 2px 4px, #222 4px 5px, transparent 5px 8px, #222 8px 11px, transparent 11px 12px); }
+.foot { text-align: center; color: var(--mut); font-size: .82rem; margin-top: 30px; }
+
+/* ---------- mobile: the pile becomes a crate you flick through ---------- */
+/* phones: the same shelf, scaled down — all four records in one row; it sticks to the top while you read */
+@media (max-width: 860px) {
+  .stage { grid-template-columns: 1fr; grid-template-areas: "pile" "deck" "notes"; gap: 18px; }
+  .pile-wrap { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--wall); margin-inline: -16px; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); }
+  .playing .pile-wrap { box-shadow: 0 8px 14px -10px rgba(0,0,0,.35); }
+  .playing #pileHint { display: none; }
+  .pile { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 12px; padding: 4px 6px 0; }
+  .ledge { width: calc(100% + 12px); height: 8px; margin-top: -3px; }
+  .tag { margin-top: 16px; } .tag b { font-size: .7rem; line-height: 1.15; } .tag span { display: none; }
+  .slot.on-deck .ledge::after, .slot.cued .ledge::after { font-size: .45rem; padding: 2px 5px 3px; letter-spacing: .08em; content: "Playing"; }
+  .slot.cued .ledge::after { content: "On deck"; }
+  .sleeve, .sleeve:hover, .sleeve:focus-visible { transform: none; cursor: pointer; touch-action: manipulation; }
+  .sleeve .peek { display: none; }
+  .sticker { width: 30px; height: 30px; font-size: .36rem; top: -6px; right: -6px; }
+  .notes { grid-template-columns: 1fr; }
+  .notes .tracks { border-right: 0; border-bottom: 1.5px solid var(--ink); }
+  .instore { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .singles { grid-template-columns: 1fr; }
+}
+/* phones: compact turntable + track chips so a record's notes are on screen right after tapping it */
+@media (max-width: 860px) {
+  .sign { gap: 12px; }
+  .sound { padding: 6px 12px; font-size: .78rem; }
+  .sign { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "lab name" "lab sub" "p p" "snd snd"; column-gap: 16px; row-gap: 0; }
+  .logo { width: 92px; }
+  .sign h1 { font-size: 2.6rem; }
+  .sign .sub { margin-top: 6px; align-self: start; }
+  .sign p { margin-top: 14px; }
+  .sign .sound { justify-self: start; margin-top: 12px; }
+  .deck { width: min(300px, 80%); margin: 0 auto; }
+  .platter::after { font-size: .5rem; }
+  .rpm { display: none; }
+  .lcd { font-size: .5rem; padding: 2px 6px; }
+  .controls { gap: 6px; }
+  .tt-front { padding-left: 5%; }
+  .eject { font-size: .68rem; padding: 5px 9px; }
+  .cue-play { font-size: .78rem; padding: 8px 14px 8px 11px; }
+  .deck-wrap { gap: 12px; }
+  .notes .tracks { padding: 14px 0 10px; }
+  .notes h2 { margin: 0 14px 2px; font-size: 1.15rem; }
+  .notes .kicker { margin: 0 14px 10px; }
+  .notes ol { display: flex; gap: 6px; overflow-x: auto; padding: 0 14px 4px; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .notes ol::-webkit-scrollbar { display: none; }
+  .notes li { flex: none; scroll-snap-align: start; }
+  .notes li button { width: auto; grid-template-columns: auto auto; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px; white-space: nowrap; }
+  .notes li .m { display: none; }
+  .notes .detail { padding: 16px; }
+  .picks { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-inline: -16px; padding: 12px 16px 18px; scrollbar-width: none; }
+  .picks::-webkit-scrollbar { display: none; }
+  .pick { flex: 0 0 72%; scroll-snap-align: start; }
+  .instore { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .lp b { font-size: .8rem; line-height: 1.25; } .lp span { font-size: .74rem; }
+  .aisle h2 small { flex-basis: 100%; }
+}
+/* desktop: records in one row on the shelf, turntable and liner notes side by side underneath — one screen */
+@media (min-width: 861px) {
+  .stage { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); grid-template-areas: "pile pile" "deck notes"; gap: 22px 28px; }
+  .pile { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 26px; max-width: 860px; margin: 0 auto; }
+  .ledge { width: calc(100% + 26px); }
+  #pileHint { text-align: center; }
+  /* liner notes are exactly as tall as the turntable: a compact tracklist, metrics shown in the detail pane */
+  .deck-wrap { align-self: start; }
+  .notes { align-self: stretch; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); min-height: 0; contain: size; }
+  .notes .tracks { display: flex; flex-direction: column; padding: 12px 0 6px; overflow-y: auto; scrollbar-width: thin; }
+  .notes h2 { margin: 0 16px 2px; }
+  .notes .kicker { margin: 0 16px 10px; }
+  .notes .listen { margin: 0 16px 10px; align-self: flex-start; white-space: nowrap; }
+  .notes li button { padding: 5px 16px; gap: 4px; }
+  .notes li .t { font-size: .88rem; line-height: 1.25; display: block; }
+  .notes li .m { display: none; }
+  .notes .detail { overflow-y: auto; scrollbar-width: thin; }
+  .notes .detail { padding: 16px 22px; } .notes .detail p { margin-bottom: 8px; }
+  .roles { gap: 6px; }
+  /* interests galleries become side-scrolling strips so they fit the box */
+  .notes .cards, .notes .albums, .notes .books { grid-template-columns: none; grid-auto-flow: column; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: thin; padding-bottom: 10px; }
+  .notes .cards { grid-auto-columns: 128px; }
+  .notes .albums { grid-auto-columns: 128px; padding-top: 4px; }
+  .notes .books { grid-template-rows: repeat(2, auto); grid-auto-columns: 82px; padding: 8px 4px 14px; }
+  .notes .cards > *, .notes .albums > *, .notes .books > * { scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *:not(.disc):not(.rod), *::before, *::after { animation: none !important; transition: none !important; }
+  .disc.spin { animation: spin 2.4s linear infinite !important; }
+}
+
+/* ---------- design mockups (temporary: pick one, the rest get deleted) ---------- */
+.aisle h2, .notes h2, .notes .detail h3, .single b, .lp b, .tag b { font-family: var(--head); }
+/* listening-booth type tweaks */
+.sign h1 { font-size: clamp(2.2rem, 5.6vw, 4.4rem); line-height: 1.05; }
+.aisle h2, .notes h2, .notes .detail h3 { font-weight: 800; }
+.receipt h3 { font-weight: 400; font-size: 1.15rem; }
+.tip { position: fixed; z-index: 200; pointer-events: none; background: var(--ink); color: var(--paper); font: 500 .68rem var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,.2); opacity: 0; transform: translateY(3px); transition: opacity .15s, transform .15s; white-space: nowrap; }
+.tip.show { opacity: 1; transform: none; }
+.tip::after { content: ""; position: absolute; left: 16px; top: 100%; border: 5px solid transparent; border-top-color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="shop">
+  <header class="sign">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <defs><path id="ring" d="M100,100 m-66,0 a66,66 0 1,1 132,0 a66,66 0 1,1 -132,0"/></defs>
+        <circle cx="100" cy="100" r="99" fill="#141414"/>
+        <circle cx="100" cy="100" r="90" fill="none" stroke="#2a2a2a" stroke-width="10" stroke-dasharray="1 3"/>
+        <circle cx="100" cy="100" r="80" style="fill:var(--mustard)"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#5e4130" stroke-width="1.2"/>
+        <text font-size="12.5" style="fill:var(--ink);font-family:var(--mono)"><textPath href="#ring" textLength="406" lengthAdjust="spacing">ISHAN NEGI · RECORDS · SIDE A · 33⅓ RPM ·</textPath></text>
+        <text x="100" y="86" text-anchor="middle" font-weight="900" font-size="15" style="fill:var(--tomato);font-family:var(--display)">IN</text>
+        <text x="100" y="126" text-anchor="middle" font-size="8" letter-spacing="1.5" style="fill:var(--ink);font-family:var(--mono)">STEREO</text>
+        <circle cx="100" cy="100" r="5" style="fill:var(--wall)"/>
+      </svg>
+    </div>
+    <h1>Ishan Negi</h1>
+    <div class="sub">Records</div>
+    <p>Welcome to my collection. Each record holds a different part of my story. Drop one on the turntable to play it.</p>
+    <button class="sound" id="sound" aria-pressed="false" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path id="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+      <span>Sound on</span>
+    </button>
+  </header>
+
+  <main class="stage">
+    <section class="pile-wrap" aria-label="Record pile">
+      <p class="hint" id="pileHint">Drag a record onto the turntable, or tap it.</p>
+      <div class="pile" id="pile"></div>
+    </section>
+
+    <section class="deck-wrap" aria-label="Turntable">
+      <div class="deck" id="deck">
+        <div class="plinth" id="plinth">
+          <div class="platter" id="platter"></div>
+          <div class="arm" aria-hidden="true"><div class="base"></div><div class="rod" id="rod"><i class="cw"></i></div></div>
+        </div>
+        <div class="tt-front"><div class="lcd" id="lcd" aria-hidden="true">No record</div><div class="knob" aria-hidden="true"></div>
+          <div class="controls">
+            <div class="led" id="led" aria-hidden="true"></div>
+            <div class="rpm" aria-hidden="true"><span class="on">33</span><span>45</span><span>78</span></div>
+            <button class="eject" id="eject" type="button" disabled>Lift needle</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="notes" id="notes" aria-live="polite"></div>
+  </main>
+
+  <div class="floor">
+    <section class="aisle">
+      <h2><span class="divider">New arrivals</span> 7-inch singles <small>Things I've built on the side for myself.</small></h2>
+      <div class="singles">
+        <a class="single" href="https://ninety-football.vercel.app" target="_blank" rel="noopener" style="--c:#c8322b"><div class="art"><div class="seven"></div><img src="media/apps/ninety.jpg" alt="Screenshot of Ninety" loading="lazy"></div><div><b>Ninety</b><span>Football recaps, for when I'm short on time but want something more than raw stats and scorelines.</span><em>Out now</em></div></a>
+        <a class="single" href="https://antimonitor8.github.io/release-radar/" target="_blank" rel="noopener" style="--c:#e9b949"><div class="art"><div class="seven"></div><img src="media/apps/radar.jpg" alt="Screenshot of Ishan's Music Radar" loading="lazy"></div><div><b>Ishan's Music Radar</b><span>A tracker for fresh shoegaze, post-rock, deathcore, black metal and experimental music.</span><em>Out now</em></div></a>
+        <a class="single" href="https://antimonitor8.github.io/morning-servo/" target="_blank" rel="noopener" style="--c:#6f9c8a"><div class="art"><div class="seven"></div><img src="media/apps/servo.jpg" alt="Screenshot of The Morning Servo" loading="lazy"></div><div><b>The Morning Servo</b><span>AI and robotics news, delivered to my phone at 8am every day.</span><em>Out now</em></div></a>
+      </div>
+    </section>
+
+    <section class="aisle">
+      <h2><span class="divider">Staff picks</span> Things I've been reading</h2>
+      <div class="picks" id="picks"></div>
+    </section>
+
+    <section class="aisle">
+      <h2><span class="divider">Now playing in store</span> <small>Albums on rotation this week.</small></h2>
+      <div class="instore">
+        <a class="lp" href="https://open.spotify.com/album/3zOh4n2WhCxwwDkuET0i4G" target="_blank" rel="noopener"><div class="art"><img src="media/albums/3zOh4n2WhCxwwDkuET0i4G.jpg" alt="The Second Coming Was a Moonrise album cover" loading="lazy"><div class="eq"><i></i><i></i><i></i></div></div><b>The Second Coming Was a Moonrise</b><span>Hammock</span></a>
+        <a class="lp" href="https://open.spotify.com/album/47qRIlDca3KNMA0WZMtIXR" target="_blank" rel="noopener"><div class="art"><img src="media/albums/47qRIlDca3KNMA0WZMtIXR.jpg" alt="A Pale White Dot album cover" loading="lazy"></div><b>A Pale White Dot</b><span>Periphery</span></a>
+        <a class="lp" href="https://open.spotify.com/album/2MXbogUzgPsmxij4TSZp9Z" target="_blank" rel="noopener"><div class="art"><img src="media/albums/2MXbogUzgPsmxij4TSZp9Z.jpg" alt="Gestalt album cover" loading="lazy"></div><b>Gestalt</b><span>supernowhere</span></a>
+      </div>
+    </section>
+
+
+    <section class="aisle" style="display:grid">
+      <div class="receipt" aria-label="Contact">
+        <h3>Ishan Negi</h3>
+        <div class="c">Records &amp; Partnerships<br>Thanks for browsing</div>
+        <hr>
+        <div class="ln"><span>1 × Coffee chat</span><span>FREE</span></div>
+        <div class="ln"><span>LinkedIn</span><span><a href="https://www.linkedin.com/in/ishannegi/" target="_blank" rel="noopener">/in/ishannegi</a></span></div>
+        <div class="ln"><span>X</span><span><a href="https://x.com/xIN_8" target="_blank" rel="noopener">@xIN_8</a></span></div>
+        <div class="ln"><span>Email</span><span><a href="mailto:ishannegi@gmail.com">ishannegi@gmail.com</a></span></div>
+        <div class="ln"><span></span><span><button type="button" class="copy" id="copyEmail">Copy email</button></span></div>
+        <hr>
+        <div class="ln"><span>TOTAL</span><span>₹0.00</span></div>
+        <div class="c" style="margin-top:8px">No returns. Exchanges welcome.</div>
+        <div class="bar" aria-hidden="true"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var DRAFT = ' <span class="draft">confirm</span>';
+
+  var RECORDS = [
+    { id: "about", title: "About Me", sub: "Side A", cover: "covers/about.jpg", music: { src: "media/music/about.mp3", title: "Dreamy", artist: "Alex Morgan" }, sticker: '<div class="sticker">Signed<br>copy</div>',
+      kicker: "LP · 4 tracks",
+      tracks: [
+        { t: "Who I am", m: "Intro", body: "<p>I'm a strategy, partnerships and growth operator. Over the last 9+ years, I've built new functions and programs from the ground up at high-growth technology companies and early-stage startups.</p>" },
+        { t: "What I've built", m: "200+ partners · $450M+", body: "<p>I've stood up partnership functions across orgs, built ecosystems spanning 200+ technology partners, and designed user growth programs that drove $450M+ in platform value.</p>" },
+        { t: "How I work", m: "Builder, not advisor", body: "<p>My work spans high-value dealmaking, executive-level program execution, and acting as a force multiplier for founders and CEOs.</p><p>I work best where product, partnerships and go-to-market meet. I'm as comfortable in a room with engineers as with investors or founders, and I'd rather build than advise.</p>" },
+        { t: "Now playing", m: "2026", body: "<p>At FPV Labs, a physical AI infrastructure provider, where I oversee operations and supply partnerships.</p>" }
+      ] },
+    { id: "work", title: "Work", sub: "Discography · 2016–26", cover: "covers/work.jpg", music: { src: "media/music/work.mp3", title: "Neoclassical", artist: "Leberch" },
+      kicker: "LP · 7 tracks",
+      tracks: [
+        { t: "FPV Labs", m: "2026 – now", body: "<p>Physical AI infrastructure provider. I currently oversee operations and supply partnerships.</p>" },
+        { t: "Stealth (dermatech)", m: "Feb 2026 · on pause", body: "<p>Founding team. Currently on an active pause in a personal capacity while we finalise the bench-level chemistry and prototype for a skin health measurement tool for retail.</p><p>The founding team also includes a D2C skincare veteran and a microbiologist currently with the National Institutes of Health in the US.</p>" },
+        { t: "Fuel Labs", m: "May 2024 – Aug 2025", body: "<p><b>Ecosystem Strategy Lead</b></p><p>Led strategy and execution for the launch of the Fuel Ignition blockchain, which attracted more than $450 million in deposits.</p>" },
+        { t: "Polygon Labs", m: "Feb 2021 – Apr 2024", body: "<p>One of the earliest business hires at Polygon. Over my tenure I launched and grew the NFT and gaming ecosystem, set up the Partner Success team, and launched and managed the provider ecosystem across the Polygon tech suite.</p><p>Four roles in three and a half years:</p><ul class='roles'><li><b>Senior Infrastructure Partnerships Manager</b><span>Mar 2023 – Apr 2024</span></li><li><b>Partner Success Manager</b><span>Jul 2022 – Feb 2023</span></li><li><b>Chief of Staff to CEO (Ryan Wyatt)</b><span>Feb 2022 – Jul 2022</span></li><li><b>Operations Lead, Polygon Studios</b><span>Feb 2021 – Feb 2022</span></li></ul>" },
+        { t: "Haqdarshak", m: "Sep 2019 – Aug 2020", body: "<p><b>Assistant Partnerships Manager</b></p><p>Signed some of India's largest conglomerates and global foundations to deals that delivered government benefits to eligible citizens at scale, through the Haqdarshak platform and operations.</p>" },
+        { t: "Danamojo", m: "Apr 2018 – Aug 2019", body: "<p>Manager, Special Projects.</p>" },
+        { t: "Ernst & Young (EY)", m: "Apr – Aug 2016", body: "<p>Sell-side M&amp;A for the automobile and capital goods industries.</p>" }
+      ] },
+    { id: "greatest-hits", title: "Key Projects", sub: "Greatest hits", cover: "covers/hits.jpg", music: { src: "media/music/greatest-hits.mp3", title: "Charlie in the Waterfall", artist: "Nick Panek" },
+      kicker: "Compilation · 9 tracks + 1",
+      tracks: [
+        { t: "Fuel Points Program", tag: "Strategic Initiatives", m: "$450M+ TVL · 75% migrated", body: "<p>To bootstrap pre-mainnet liquidity, I designed the Phase 1 Fuel Points scoring mechanism and the Phase 2 category framework. Phase 1 reached more than $450M TVL, and roughly 75% of that migrated to mainnet after launch.</p>" },
+        { t: "Polygon zkEVM Infra Launch", tag: "Strategic Initiatives", m: "40 providers at launch", body: "<p>For Polygon's zkEVM launch in 2023, I owned partner readiness: deciding the critical infra categories (RPCs, wallets, bridges, explorers, oracles), prioritising providers and driving onboarding. We launched with ~40 infra providers live on day one.</p>" },
+        { t: "Validator & Delegation Program", tag: "Strategic Initiatives", m: "12 validators · >95% uptime", body: "<p>Fuel's move toward a decentralized sequencer meant we needed credible genesis validators. I shaped the program, built the delegation process, sourced validators, and coordinated operations including KYC and tooling. Launched Dec 2024 with >95% validator uptime in the first 60 days.</p>" },
+        { t: "Infra Partnerships Network", tag: "Partnerships and Business Development", m: "215+ providers · 500+ connections", body: "<p>As Polygon scaled, we needed a way to onboard infra providers and connect them to builders without manual one-off BD. I helped build and run the infrastructure partnerships motion with repeatable onboarding and operating models.</p>" },
+        { t: "Lens Protocol", tag: "Partnerships and Business Development", m: "665k+ IDs · 10% of network gas", body: "<p>Lens, a decentralised social graph built by the Avara team, was a big opportunity with a strong narrative around user-owned social. I ran point on dealmaking and drove the partnership to closure, staying on as single deal owner. Lens scaled into one of Polygon's most visible apps with ~575k unique holders.</p>" },
+        { t: "LifeChain / Tokenology", tag: "Partnerships and Business Development", m: "Healthcare tokenization", body: "<p>Tokenology and MSP Recovery were looking at tokenizing healthcare claims onchain. I drove executive alignment, negotiated the partnership, and coordinated solution reviews and GTM materials to get the LifeChain-on-Polygon deal signed and announced.</p>" },
+        { t: "Dolce & Gabbana / UNXD", tag: "Partnerships and Business Development", m: "$6M headline NFT sale", body: "<p>UNXD wanted to launch a high-end NFT drop with Dolce &amp; Gabbana and needed a chain partner. I owned the partnership from negotiation to launch, coordinating engineers and infrastructure teams with UNXD/D&amp;G's brand, legal and marketing teams. The drop shipped cleanly and became one of the strongest proof points for luxury brands entering web3.</p>" },
+        { t: "RECUR", tag: "Partnerships and Business Development", m: "380k+ NFTs minted", body: "<p>RECUR held major mainstream IP (major studio franchises plus NCAA) and was one of the most attractive NFT platform partnerships. I sourced the partnership, ran negotiation and diligence, and stayed close through launch planning. The deal helped both on-chain activity and credibility with other entertainment IP holders.</p>" },
+        { t: "WWF UK / Germany", tag: "Partnerships and Business Development", m: "~$245k raised", body: "<p>WWF wanted to experiment with conservation NFTs, but environmental optics were extremely sensitive. I led the partnership and coordinated stakeholders across WWF UK and WWF Germany, with heavy focus on sustainability disclosures and brand safety. WWF Germany's campaign raised roughly $245k.</p>" },
+        { t: "Hidden track", m: "You found it", hidden: true, body: "<p>If you made it this far, put on <b>Alcest, <i>Souvenirs d'un autre monde</i></b>, start to finish. Then tell me what you thought.</p>" }
+      ] },
+    { id: "interests", title: "Personal Interests", sub: "B-sides", cover: "covers/interests.jpg", music: { src: "media/music/interests.mp3", title: "Where the Light Begins", artist: "WhiteFoxPostRock" },
+      kicker: "EP · 4 tracks",
+      tracks: [
+        { t: "Cycling", m: "Mountain roads", body: "<video class='vid' src='media/interests/cycling.mp4' poster='media/interests/cycling.jpg' autoplay muted loop playsinline controls></video>" },
+        { t: "Sports", m: "Who I follow", body: cards([["manutd","Manchester United",1],["doncic","Luka Dončić"],["vettel","Seb Vettel"],["nadal","Rafa Nadal"],["xavi","Xavi"],["gsp","Georges St-Pierre"],["vdp","Mathieu van der Poel"],["pogacar","Tadej Pogačar"]]) },
+        { t: "Music", m: "Post-rock to death metal", body: albums([["alcest","Alcest","Souvenirs d'un autre monde"],["sunbather","Deafheaven","Sunbather"],["hammock","Hammock","Departure Songs"],["lantlos","Lantlôs",".neon"],["radiohead","Radiohead","In Rainbows"],["slint","Slint","Spiderland"],["mogwai","Mogwai","Rock Action"],["gia","God Is an Astronaut","All Is Violent, All Is Bright"],["dyingfetus","Dying Fetus","Descend into Depravity"]]) +
+          "<a class='more' href='https://open.spotify.com/playlist/5YfhkxPqUYZXJvYnXOzUso' target='_blank' rel='noopener'>Open my playlist on Spotify →</a>" },
+        { t: "Reading", m: "Recently read · Goodreads", body: books([["222376492","This Is for Everyone"],["25560530","Phishing for Phools"],["218427884","Supremacy"],["207004041","The Science of Racism"],["41648995","Democracy Hacked"],["200209486","The Umbrella Murder"],["41436213","Sandworm"],["55285874","Another Now"],["52065351","Caste Matters"],["50699720","No Filter"],["38255329","How Fascism Works"],["40738746","Humble Pi"],["43184201","Zonal Marking"],["33602102","Newcomer"],["31944929","Optimism over Despair"],["35834948","Numbercaste"],["28076550","Storm Static Sleep"],["41727645","Michael Carrick: Between the Lines"]]) +
+          "<a class='more' href='https://www.goodreads.com/review/list/28436888-ishan-negi?shelf=read' target='_blank' rel='noopener'>Full shelf on Goodreads →</a>" }
+      ] }
+  ];
+
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+  function cards(list) {
+    return "<div class='cards'>" + list.map(function (c) {
+      return "<figure><img" + (c[2] ? " class='contain'" : "") + " src='media/interests/" + c[0] + ".jpg' alt=\"" + esc(c[1]) + "\" loading='lazy'><figcaption>" + c[1] + "</figcaption></figure>";
+    }).join("") + "</div>";
+  }
+  function albums(list) {
+    return "<div class='albums'>" + list.map(function (a) {
+      return "<figure><img src='media/interests/" + a[0] + ".jpg' alt=\"" + esc(a[1] + ", " + a[2]) + "\" loading='lazy'><figcaption><b>" + a[2] + "</b>" + a[1] + "</figcaption></figure>";
+    }).join("") + "</div>";
+  }
+  function books(list) {
+    return "<div class='books'>" + list.map(function (b) {
+      return "<a href='https://www.goodreads.com/book/show/" + b[0] + "' target='_blank' rel='noopener' title=\"" + esc(b[1]) + "\"><img src='media/books/" + b[0] + ".jpg' alt=\"" + esc(b[1]) + "\" loading='lazy'></a>";
+    }).join("") + "</div>";
+  }
+
+  var PICKS = [
+    ["Li Jin", "Technology Isn’t Destiny", "https://www.lisnewsletter.com/p/technology-isnt-destiny"],
+    ["Little White Lies", "The ‘Slow Cinema’ of Grand Theft Auto VI", "https://www.lwlies.com/cut-scenes/the-slow-cinema-of-grand-theft-auto-vi"],
+    ["Kyle Vedder", "The End of Robot Learning", "https://vedder.io/misc/end_of_robot_learning.html"],
+    ["David Oks", "Why Japanese Companies Do So Many Side Businesses", "https://davidoks.blog/p/why-japanese-companies-do-so-many"],
+    ["Aeon", "What Ethiopian Running Says About the Limits of Human Ability", "https://aeon.co/essays/what-ethiopian-running-says-about-the-limits-of-human-ability"],
+    ["Brookings", "China Is Running Multiple AI Races", "https://www.brookings.edu/articles/china-is-running-multiple-ai-races/"],
+    ["Dan Wang", "2025 Letter", "https://danwang.co/2025-letter/"],
+    ["Pattern Breakers", "The Problem with Most Problems", "https://patternbreakers.substack.com/p/the-problem-with-most-problems"],
+    ["The Banner", "Under Armour's Kevin Plank and Baltimore's Peninsula", "https://www.thebanner.com/economy/under-armour-kevin-plank-baltimore-peninsula-BQMMFEBFNJHX3LM7KJ6AF4BULY/"],
+    ["The Verge", "Influencers, TikTok, Debt & Shopaganda", "https://www.theverge.com/cs/features/836456/influencers-tiktok-debt-shopaganda"]
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var pile = $("pile"), deck = $("deck"), platter = $("platter"), rod = $("rod"), notes = $("notes"), eject = $("eject"), led = $("led");
+  var current = null, currentTrack = 0, sleeves = {}, cued = false;
+  var ARM_REST = 8, ARM_START = 30, ARM_END = 46;
+
+  // ---- staff picks
+  $("picks").innerHTML = PICKS.map(function (p) {
+    return '<a class="pick" href="' + p[2] + '" target="_blank" rel="noopener"><span class="src">' + p[0] + '</span><span class="ttl">' + p[1] + '</span></a>';
+  }).join("");
+
+  // ---- sleeves
+  RECORDS.forEach(function (r) {
+    var slot = document.createElement("div"); slot.className = "slot";
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "sleeve"; b.setAttribute("aria-label", "Play " + r.title);
+    b.innerHTML = '<span class="peek" aria-hidden="true"></span><span class="cover" style="background-image:url(' + r.cover + ')"></span>' + (r.sticker || "");
+    slot.appendChild(b);
+    slot.insertAdjacentHTML("beforeend", '<div class="ledge" aria-hidden="true"></div><div class="tag"><b>' + r.title + '</b><span>' + r.sub + '</span></div>');
+    pile.appendChild(slot); sleeves[r.id] = b;
+    b.addEventListener("pointermove", function (e) {
+      var rc = b.getBoundingClientRect();
+      b.style.setProperty("--mx", ((e.clientX - rc.left) / rc.width * 100) + "%");
+      b.style.setProperty("--my", ((e.clientY - rc.top) / rc.height * 100) + "%");
+    });
+    attachDrag(b, r);
+  });
+
+  function slots() { return Array.prototype.slice.call(pile.querySelectorAll(".slot")); }
+  function isCrate() { return window.matchMedia("(max-width: 860px)").matches; }
+
+  function attachDrag(el, rec) {
+    var sx, sy, moved = false, active = false;
+    el.addEventListener("pointerdown", function (e) {
+      if (isCrate() || e.button !== 0) return;
+      active = true; moved = false; sx = e.clientX; sy = e.clientY;
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener("pointermove", function (e) {
+      if (!active) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 6) return;
+      moved = true; el.classList.add("dragging");
+      el.style.transform = "translate(" + dx + "px," + dy + "px) rotate(0deg) scale(.9)";
+      deck.classList.toggle("drop", overDeck(e));
+    });
+    el.addEventListener("pointerup", function (e) {
+      if (!active) return; active = false;
+      el.classList.remove("dragging"); deck.classList.remove("drop");
+      var hit = moved && overDeck(e);
+      el.style.transform = "";
+      if (hit) load(rec, el);
+    });
+    el.addEventListener("click", function () { if (!moved) load(rec, el); moved = false; });
+  }
+  function overDeck(e) { var r = deck.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; }
+
+  // ---- crate front-record tracking (mobile)
+  function updateFront() {
+    if (!isCrate()) { slots().forEach(function (s) { s.classList.remove("front"); }); return; }
+    var mid = pile.getBoundingClientRect().left + pile.clientWidth / 2, best = null, bd = 1e9;
+    slots().forEach(function (s) { var r = s.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = s; } });
+    slots().forEach(function (s) { s.classList.toggle("front", s === best); });
+  }
+  pile.addEventListener("scroll", function () { window.requestAnimationFrame(updateFront); }, { passive: true });
+  window.addEventListener("resize", function () { updateFront(); $("pileHint").textContent = isCrate() ? "Tap a record to play it." : "Drag a record onto the turntable, or tap it."; });
+
+  // ---- turntable
+  function setArm(deg) { rod.style.setProperty("--arm", deg + "deg"); }
+  function armFor(i, n) { return ARM_START + (ARM_END - ARM_START) * (n > 1 ? i / (n - 1) : 0); }
+
+  // About sits on the deck when the page opens, needle up, until the visitor plays it
+  function cue(rec) {
+    current = rec; currentTrack = 0; cued = true;
+    sleeves[rec.id].parentElement.classList.add("cued");
+    platter.innerHTML = '<div class="disc" id="disc" style="background-image:url(' + rec.cover + ')"><div class="lbl"></div></div>';
+    $("disc").addEventListener("click", function () { if (cued) load(current, sleeves[current.id]); });
+    deck.classList.add("cued"); eject.disabled = false; eject.textContent = "Drop needle";
+    var b = document.createElement("button"); b.type = "button"; b.className = "cue-play"; b.id = "cuePlay";
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Play ' + rec.title;
+    b.addEventListener("click", function () { if (cued) load(current, sleeves[current.id]); });
+    $("plinth").appendChild(b);
+    renderNotes();
+  }
+  function load(rec, fromEl) {
+    var wasCued = cued && current && current.id === rec.id;
+    if (current && current.id === rec.id && !wasCued) return;
+    cued = false; deck.classList.remove("cued"); eject.textContent = "Lift needle";
+    var cp = $("cuePlay"); if (cp) cp.remove();
+    slots().forEach(function (s) { s.classList.remove("cued"); });
+    slots().forEach(function (s) { s.classList.remove("on-deck"); });
+    fromEl.parentElement.classList.add("on-deck");
+    current = rec; currentTrack = 0;
+    document.body.classList.add("playing");
+    if (!wasCued) platter.innerHTML = '<div class="disc" id="disc" style="background-image:url(' + rec.cover + ')"><div class="lbl"></div></div>';
+    var disc = $("disc"), a = fromEl.getBoundingClientRect(), b = disc.getBoundingClientRect();
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setArm(ARM_REST);
+    var started = false;
+    var startSpin = function () { if (started || current !== rec) return; started = true; updateLcd(); disc.classList.add("spin"); setArm(armFor(0, visibleCount())); led.classList.add("on"); eject.disabled = false; };
+    sound.drop();
+    if (!reduce && disc.animate && !wasCued) {
+      var dx = (a.left + a.width / 2) - (b.left + b.width / 2), dy = (a.top + a.height / 2) - (b.top + b.height / 2);
+      disc.animate([{ transform: "translate(" + dx + "px," + dy + "px) scale(" + (a.width / b.width) + ")", opacity: .5 }, { transform: "none", opacity: 1 }], { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)" }).onfinish = startSpin;
+      setTimeout(startSpin, 750);
+    } else startSpin();
+    if (!wasCued) renderNotes();
+    if (location.hash !== "#" + rec.id) history.replaceState(null, "", "#" + rec.id);
+    { var st = document.querySelector(".stage").getBoundingClientRect(); if (st.top < 0 || st.top > 140) window.scrollTo({ top: window.scrollY + st.top - 16, behavior: reduce ? "auto" : "smooth" }); }
+  }
+  function visibleCount() { return current.tracks.filter(function (t) { return !t.hidden; }).length; }
+
+  eject.addEventListener("click", function () {
+    if (cued) { load(current, sleeves[current.id]); return; }
+    var disc = $("disc"); if (disc) disc.classList.remove("spin");
+    setArm(ARM_REST); led.classList.remove("on"); eject.disabled = true; sound.stop();
+    slots().forEach(function (s) { s.classList.remove("on-deck"); });
+    current = null; platter.innerHTML = ""; renderNotes(); document.body.classList.remove("playing");
+    history.replaceState(null, "", location.pathname + location.search);
+  });
+
+  function renderNotes() {
+    if (!current) {
+      updateLcd();
+      notes.innerHTML = '<div class="empty"><b>Nothing on the deck yet</b><span>Pick a record from the pile. Its tracklist shows up here.</span></div>';
+      return;
+    }
+    var html = '<div class="tracks"><h2>' + current.title + '</h2><span class="kicker">' + current.kicker + '</span><button type="button" class="listen" id="listen"></button><ol>';
+    current.tracks.forEach(function (t, i) {
+      var n = t.hidden ? "00" : ((current.id === "work" || current.id === "about" || current.id === "interests") ? "A" : "") + (i + 1);
+      html += '<li' + (t.hidden ? ' class="hidden-track"' : '') + '><button type="button" data-i="' + i + '"' + (t.tag ? ' data-tag="' + t.tag + '"' : '') + (i === currentTrack ? ' aria-current="true"' : '') + '><span class="n">' + n + '</span><span class="t">' + t.t + '<span class="m">' + t.m + '</span></span></button></li>';
+    });
+    html += '</ol></div><div class="detail" id="detail"></div>';
+    notes.innerHTML = html;
+    notes.querySelectorAll("li button").forEach(function (btn) {
+      btn.addEventListener("click", function () { selectTrack(+btn.dataset.i); });
+    });
+    renderDetail();
+    if (typeof syncSound === "function") syncSound();
+  }
+  function updateLcd() {
+    var l = $("lcd"); if (!l) return;
+    if (!current) { l.textContent = "No record"; return; }
+    var t = current.tracks[currentTrack], n = t.hidden ? "00" : ((current.id === "greatest-hits") ? "" : "A") + (currentTrack + 1);
+    l.textContent = cued ? "Ready · " + current.title : "▶ " + current.title + " · " + n;
+  }
+  function renderDetail() {
+    updateLcd();
+    var t = current.tracks[currentTrack];
+    $("detail").innerHTML = '<h3>' + t.t + '</h3><span class="metric">' + t.m + '</span>' + t.body;
+  }
+  function selectTrack(i) {
+    currentTrack = i;
+    notes.querySelectorAll("li button").forEach(function (b) { b.toggleAttribute("aria-current", +b.dataset.i === i); if (+b.dataset.i === i) b.setAttribute("aria-current", "true"); });
+    renderDetail();
+    if (cued) return;
+    var n = current.tracks.length; setArm(armFor(Math.min(i, n - 1), n));
+    sound.skip();
+  }
+
+  // ---- sound: needle drop + vinyl crackle, synthesized, off by default
+  // ---- sound: each record has its own song (loops), plus a synthesized needle-drop and vinyl crackle. Muted by default; visitors unmute from the header or the liner notes.
+  var sound = (function () {
+    var ctx = null, on = false, crackle = null, music = new Audio(), fadeTimer = null;
+    music.loop = true; music.preload = "none";
+    function ensure() { if (!ctx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); } if (ctx.state === "suspended") ctx.resume(); return ctx; }
+    function noiseBuffer(sec, density) {
+      var len = ctx.sampleRate * sec, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) { d[i] = (Math.random() * 2 - 1) * 0.012; if (Math.random() < density) d[i] += (Math.random() * 2 - 1) * 0.6; }
+      return buf;
+    }
+    function thump(gain) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(90, ctx.currentTime); o.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + .15);
+      g.gain.setValueAtTime(gain, ctx.currentTime); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .2);
+      o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + .22);
+    }
+    function startCrackle() {
+      if (crackle || !on || !current || !ctx) return;
+      var src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      src.buffer = noiseBuffer(4, 0.0007); src.loop = true; f.type = "highpass"; f.frequency.value = 900; g.gain.value = .25;
+      src.connect(f).connect(g).connect(ctx.destination); src.start(); crackle = src;
+    }
+    function stopCrackle() { if (crackle) { try { crackle.stop(); } catch (e) {} crackle = null; } }
+    function fadeIn() {
+      clearInterval(fadeTimer); var v = 0;
+      try { music.volume = 0; } catch (e) {}
+      fadeTimer = setInterval(function () { v = Math.min(1, v + .05); try { music.volume = v; } catch (e) {} if (v >= 1) clearInterval(fadeTimer); }, 60);
+    }
+    function playMusic() {
+      if (!on || !current || !current.music) return;
+      var src = current.music.src;
+      if (music.getAttribute("src") !== src) { music.setAttribute("src", src); music.load(); }
+      fadeIn();
+      var p = music.play(); if (p && p.catch) p.catch(function () {});
+    }
+    return {
+      toggle: function () {
+        on = !on;
+        if (on) { ensure(); if (current) { startCrackle(); playMusic(); } }
+        else { stopCrackle(); music.pause(); }
+        return on;
+      },
+      // called straight from the click/tap, so browsers allow playback
+      isOn: function () { return on; },
+      drop: function () { if (!on) return; if (ensure()) { thump(.5); setTimeout(startCrackle, 180); } playMusic(); },
+      skip: function () { if (on && ctx) thump(.18); },
+      stop: function () { stopCrackle(); clearInterval(fadeTimer); music.pause(); }
+    };
+  })();
+  var SPK_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>';
+  var SPK_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
+  function syncSound() {
+    var on = sound.isOn(), hb = $("sound"), lb = $("listen");
+    hb.setAttribute("aria-pressed", on); hb.innerHTML = (on ? SPK_ON : SPK_OFF) + "<span>" + (on ? "Sound on" : "Muted") + "</span>";
+    if (lb) { lb.setAttribute("aria-pressed", on); lb.innerHTML = on ? SPK_ON + "<span>Mute music</span>" : SPK_OFF + "<span>Unmute the music</span>"; }
+  }
+  function toggleSound() { var c = cued; sound.toggle(); if (c && sound.isOn()) load(current, sleeves[current.id]); syncSound(); }
+  $("sound").addEventListener("click", toggleSound);
+  notes.addEventListener("click", function (e) { if (e.target.closest("#listen")) toggleSound(); });
+
+  // ---- hover label on tracks (e.g. "Strategic Initiatives")
+  var tip = document.createElement("div"); tip.className = "tip"; tip.setAttribute("role", "tooltip"); document.body.appendChild(tip);
+  function showTip(btn) {
+    tip.textContent = btn.dataset.tag;
+    var r = btn.getBoundingClientRect(), t = btn.querySelector(".t").getBoundingClientRect();
+    tip.style.left = Math.max(8, t.left - 6) + "px";
+    tip.style.top = (r.top - tip.offsetHeight - 6) + "px";
+    tip.classList.add("show");
+  }
+  function hideTip() { tip.classList.remove("show"); }
+  notes.addEventListener("mouseover", function (e) { var b = e.target.closest("li button[data-tag]"); if (b) showTip(b); else hideTip(); });
+  notes.addEventListener("mouseleave", hideTip);
+  notes.addEventListener("focusin", function (e) { var b = e.target.closest("li button[data-tag]"); if (b && b.matches(":focus-visible")) showTip(b); else hideTip(); });
+  notes.addEventListener("focusout", hideTip);
+  window.addEventListener("scroll", hideTip, { passive: true });
+  syncSound();
+
+  // ---- copy email (works even where mailto: links don't)
+  $("copyEmail").addEventListener("click", function () {
+    var btn = this, addr = "ishannegi@gmail.com";
+    var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy email"; }, 1600); };
+    try { navigator.clipboard.writeText(addr).then(done, function () { btn.textContent = addr; }); } catch (e) { btn.textContent = addr; }
+  });
+
+  // ---- deep links: #about, #work, #greatest-hits, #interests
+  function fromHash() {
+    var id = location.hash.slice(1), rec = RECORDS.filter(function (r) { return r.id === id; })[0];
+    if (rec) load(rec, sleeves[rec.id]);
+    return !!rec;
+  }
+  window.addEventListener("hashchange", fromHash);
+
+  renderNotes(); updateFront();
+  window.dispatchEvent(new Event("resize"));
+  if (!fromHash()) cue(RECORDS[0]);
+})();
+</script>
+</body>
+</html>

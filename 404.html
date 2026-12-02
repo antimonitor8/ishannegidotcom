@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not in stock · Ishan Negi</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='99' fill='%23141414'/%3E%3Ccircle cx='100' cy='100' r='70' fill='%23f0a030'/%3E%3Ctext x='100' y='118' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='54' fill='%2396291a'%3EIN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rammetto+One&family=Nunito+Sans:opsz,wght@6..12,400..800&family=Courier+Prime&display=swap">
+<style>
+  :root { --wall: #e6cba4; --ink: #2a1d12; --mut: #56412f; --tomato: #96291a; --mustard: #f0a030; --paper: #fdf8ef; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--wall); color: var(--ink); font: 16px/1.5 "Nunito Sans", system-ui, sans-serif; padding: 24px 16px; text-align: center; }
+  .rec { width: 140px; aspect-ratio: 1; margin: 0 auto 24px; border-radius: 50%; background: radial-gradient(circle, var(--paper) 0 4%, var(--mustard) 4.5% 38%, #151515 38.5%); box-shadow: 0 10px 24px rgba(0,0,0,.25); animation: spin 6s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .rec { animation: none; } }
+  h1 { font: 400 clamp(1.8rem, 6vw, 2.6rem)/1.1 "Rammetto One", Georgia, serif; margin: 0 0 8px; }
+  p { color: var(--mut); margin: 0 0 22px; }
+  .k { font: .75rem "Courier Prime", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--tomato); margin-bottom: 10px; }
+  a { display: inline-block; background: var(--tomato); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+</style>
+</head>
+<body>
+  <main>
+    <div class="rec" aria-hidden="true"></div>
+    <div class="k">Error 404</div>
+    <h1>Not in stock</h1>
+    <p>We couldn't find that one in the crates.</p>
+    <a href="/">Back to the shop</a>
+  </main>
+</body>
+</html>
