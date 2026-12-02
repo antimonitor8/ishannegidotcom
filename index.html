@@ -59,7 +59,7 @@ button { font: inherit; color: inherit; }
 .playing .logo svg { animation-duration: 3.6s; }
 .sign h1 { grid-area: name; align-self: end; margin: 0; font-family: var(--display); font-weight: var(--d-weight); font-stretch: var(--d-stretch); text-transform: var(--d-case); letter-spacing: var(--d-track); font-size: clamp(2.5rem, 6.5vw, 5.2rem); line-height: .88; letter-spacing: -.01em; }
 .sign .sub { grid-area: sub; font: 500 .74rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--tomato); margin-top: 10px; }
-.sign p { grid-area: p; align-self: start; margin: 8px 0 0; color: var(--mut); max-width: 46ch; }
+.sign p { grid-area: p; align-self: start; margin: 8px 0 0; color: var(--mut); max-width: 72ch; }
 .sign .sound { grid-area: snd; align-self: start; }
 .sound { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--ink); background: var(--paper); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-weight: 600; font-size: .85rem; }
 .sound[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
@@ -185,11 +185,13 @@ button { font: inherit; color: inherit; }
 .notes .np { display: flex; align-items: flex-end; gap: 2px; margin: -4px 18px 12px; font: 500 .72rem var(--mono); color: var(--tomato); }
 .notes .np i { width: 3px; height: 10px; background: currentColor; margin-right: 1px; animation: eq 1s ease-in-out infinite; }
 .notes .np i:nth-child(2) { animation-delay: -.4s; } .notes .np i:nth-child(3) { animation-delay: -.7s; margin-right: 8px; }
-.notes li button { width: 100%; text-align: left; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 6px; padding: 8px 18px; background: none; border: 0; cursor: pointer; align-items: baseline; }
+.notes li button { width: 100%; text-align: left; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 8px 18px; background: none; border: 0; cursor: pointer; align-items: baseline; }
 .notes li button:hover { background: var(--wall); }
 .notes li button[aria-current="true"] { background: var(--ink); color: var(--paper); }
 .notes li button[aria-current="true"] .n { color: var(--mustard); }
-.notes li .n { font: .75rem var(--mono); color: var(--mut); }
+.notes li .n { display: none; }
+.notes li .yr { float: right; margin-left: 8px; font: 400 .72rem var(--mono); color: var(--mut); line-height: inherit; }
+.notes li button[aria-current="true"] .yr { color: var(--mustard); }
 .notes li .t { font-weight: 600; font-size: .92rem; }
 .notes li .m { display: block; font: .72rem var(--mono); color: inherit; opacity: .7; font-weight: 400; }
 .notes li.hidden-track button { opacity: .45; font-style: italic; }
@@ -233,6 +235,7 @@ button { font: inherit; color: inherit; }
 /* staff picks board: reading + on rotation pinned to one cork board */
 .board { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); gap: 28px; background: linear-gradient(rgba(230,203,164,.8), rgba(230,203,164,.8)), var(--grain), var(--wall); border: 12px solid var(--walnut); border-radius: 6px; padding: 22px 24px 26px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.18), inset 0 2px 14px rgba(0,0,0,.18), 0 14px 34px rgba(0,0,0,.45); color: var(--ink); }
 .board > * { min-width: 0; }
+.picks .brk { display: none; }
 .board-spin { border-left: 2px dashed var(--rule); padding-left: 28px; }
 .board-label { display: inline-block; margin: 0 0 16px; padding: 2px 14px; font: 700 1.3rem var(--hand); color: var(--ink); background: rgba(253,248,239,.82); box-shadow: 0 1px 3px rgba(0,0,0,.15); transform: rotate(-1.5deg); }
 .board-spin .board-label { transform: rotate(1.2deg); }
@@ -317,18 +320,23 @@ button { font: inherit; color: inherit; }
   .notes .tracks { padding: 14px 0 10px; }
   .notes h2 { margin: 0 14px 2px; font-size: 1.15rem; }
   .notes .kicker { margin: 0 14px 10px; }
-  .notes ol { display: flex; gap: 6px; overflow-x: auto; padding: 0 14px 4px; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .notes ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 0 14px 4px; }
   .notes ol::-webkit-scrollbar { display: none; }
-  .notes li { flex: none; scroll-snap-align: start; }
-  .notes li button { width: auto; grid-template-columns: auto auto; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px; white-space: nowrap; }
+  .notes li { min-width: 0; }
+  .notes li button { width: 100%; height: 100%; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 5px; padding: 5px 9px; line-height: 1.2; text-align: left; border: 1px solid var(--rule); border-radius: 6px; white-space: normal; }
   .notes li .m { display: none; }
+  .notes li .t { font-size: .76rem; line-height: 1.2; }
+  .notes ol.rec-work { grid-template-columns: 1fr; gap: 4px; }
   .notes .detail { padding: 16px; }
   .board { grid-template-columns: 1fr; gap: 18px; border-width: 8px; padding: 14px 14px 18px; }
   .board-spin { border-left: 0; padding-left: 0; border-top: 2px dashed var(--rule); padding-top: 16px; }
   .board-label { font-size: 1.15rem; margin-bottom: 6px; }
-  .board .picks { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -6px; padding: 10px 6px 12px; scrollbar-width: none; }
+  .board .picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 6px; padding-top: 4px; }
+  .board .picks .brk { display: block; flex-basis: 100%; height: 0; }
+  .board .pick { flex: 0 0 calc(25% - 5px); margin-bottom: 8px; padding: 6px 5px 8px; border-top-width: 5px; min-height: 96px; }
+  .board .pick .src { display: block; font-size: .48rem; letter-spacing: 0; line-height: 1.25; }
+  .board .pick .ttl { font-size: .74rem; line-height: 1.1; margin-top: 3px; overflow-wrap: break-word; hyphens: manual; }
   .picks::-webkit-scrollbar { display: none; }
-  .pick { flex: 0 0 72%; scroll-snap-align: start; }
   .board .instore { gap: 10px; margin-top: 8px; }
   .board .lp { grid-template-columns: 64px minmax(0, 1fr); }
   .lp b { font-size: .9rem; } .lp span { font-size: .8rem; }
@@ -419,7 +427,7 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
     </div>
     <h1>Ishan Negi</h1>
     <div class="sub">Records</div>
-    <p>Welcome to my collection. Each record holds a different part of my story. Drop one on the turntable to play it.</p>
+    <p>Welcome to my collection. Drop a record on the turntable to play it.</p>
     <button class="sound" id="sound" aria-pressed="false" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path id="wave" d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
       <span>Sound on</span>
@@ -461,10 +469,10 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
     </section>
 
     <section class="aisle" id="staff-picks">
-      <h2><span class="divider">Staff picks</span> What I'm reading and playing <small>Updated every week.</small></h2>
+      <h2><span class="divider">Staff picks</span> <small>What I'm reading and playing.</small></h2>
       <div class="board">
         <div class="board-read"><h3 class="board-label">Reading</h3><div class="picks" id="picks"></div></div>
-        <div class="board-spin"><h3 class="board-label">On rotation</h3>
+        <div class="board-spin"><h3 class="board-label">Albums on rotation</h3>
         <div class="instore">
           <a class="lp" href="https://open.spotify.com/album/3zOh4n2WhCxwwDkuET0i4G" target="_blank" rel="noopener"><div class="art"><img src="media/albums/3zOh4n2WhCxwwDkuET0i4G.jpg" alt="The Second Coming Was a Moonrise album cover" loading="lazy"><div class="eq"><i></i><i></i><i></i></div></div><b>The Second Coming Was a Moonrise</b><span>Hammock</span></a>
           <a class="lp" href="https://open.spotify.com/album/47qRIlDca3KNMA0WZMtIXR" target="_blank" rel="noopener"><div class="art"><img src="media/albums/47qRIlDca3KNMA0WZMtIXR.jpg" alt="A Pale White Dot album cover" loading="lazy"></div><b>A Pale White Dot</b><span>Periphery</span></a>
@@ -477,7 +485,7 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
     <section class="aisle" style="display:grid">
       <div class="receipt" aria-label="Contact">
         <h3>Ishan Negi</h3>
-        <div class="c">Records &amp; Partnerships<br>Thanks for browsing</div>
+        <div class="c">Thanks for browsing</div>
         <hr>
         <div class="ln"><span>1 × Coffee chat</span><span>FREE</span></div>
         <div class="ln"><span>LinkedIn</span><span><a href="https://www.linkedin.com/in/ishannegi/" target="_blank" rel="noopener">/in/ishannegi</a></span></div>
@@ -510,13 +518,13 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
     { id: "work", title: "Work", sub: "Discography · 2016–26", cover: "covers/work.jpg", music: { src: "media/music/work.mp3", title: "Neoclassical", artist: "Leberch" },
       kicker: "LP · 7 tracks",
       tracks: [
-        { t: "FPV Labs", m: "2026 – now", body: "<p>Physical AI infrastructure provider. I currently oversee operations and supply partnerships.</p>" },
-        { t: "Stealth (dermatech)", m: "Feb 2026 · on pause", body: "<p>Founding team. Currently on an active pause in a personal capacity while we finalise the bench-level chemistry and prototype for a skin health measurement tool for retail.</p><p>The founding team also includes a D2C skincare veteran and a microbiologist currently with the National Institutes of Health in the US.</p>" },
-        { t: "Fuel Labs", m: "May 2024 – Aug 2025", body: "<p><b>Ecosystem Strategy Lead</b></p><p>Led strategy and execution for the launch of the Fuel Ignition blockchain, which attracted more than $450 million in deposits.</p>" },
-        { t: "Polygon Labs", m: "Feb 2021 – Apr 2024", body: "<p>One of the earliest business hires at Polygon. Over my tenure I launched and grew the NFT and gaming ecosystem, set up the Partner Success team, and launched and managed the provider ecosystem across the Polygon tech suite.</p><p>Four roles in three and a half years:</p><ul class='roles'><li><b>Senior Infrastructure Partnerships Manager</b><span>Mar 2023 – Apr 2024</span></li><li><b>Partner Success Manager</b><span>Jul 2022 – Feb 2023</span></li><li><b>Chief of Staff to CEO (Ryan Wyatt)</b><span>Feb 2022 – Jul 2022</span></li><li><b>Operations Lead, Polygon Studios</b><span>Feb 2021 – Feb 2022</span></li></ul>" },
-        { t: "Haqdarshak", m: "Sep 2019 – Aug 2020", body: "<p><b>Assistant Partnerships Manager</b></p><p>Signed some of India's largest conglomerates and global foundations to deals that delivered government benefits to eligible citizens at scale, through the Haqdarshak platform and operations.</p>" },
-        { t: "Danamojo", m: "Apr 2018 – Aug 2019", body: "<p>Manager, Special Projects.</p>" },
-        { t: "Ernst & Young (EY)", m: "Apr – Aug 2016", body: "<p>Sell-side M&amp;A for the automobile and capital goods industries.</p>" }
+        { t: "FPV Labs", yr: "2026–", m: "2026 – now", body: "<p>Physical AI infrastructure provider. I currently oversee operations and supply partnerships.</p>" },
+        { t: "Stealth (dermatech)", yr: "2026", m: "Feb 2026 · on pause", body: "<p>Founding team. Currently on an active pause in a personal capacity while we finalise the bench-level chemistry and prototype for a skin health measurement tool for retail.</p><p>The founding team also includes a D2C skincare veteran and a microbiologist currently with the National Institutes of Health in the US.</p>" },
+        { t: "Fuel Labs", yr: "2024–25", m: "May 2024 – Aug 2025", body: "<p><b>Ecosystem Strategy Lead</b></p><p>Led strategy and execution for the launch of the Fuel Ignition blockchain, which attracted more than $450 million in deposits.</p>" },
+        { t: "Polygon Labs", yr: "2021–24", m: "Feb 2021 – Apr 2024", body: "<p>One of the earliest business hires at Polygon. Over my tenure I launched and grew the NFT and gaming ecosystem, set up the Partner Success team, and launched and managed the provider ecosystem across the Polygon tech suite.</p><p>Four roles in three and a half years:</p><ul class='roles'><li><b>Senior Infrastructure Partnerships Manager</b><span>Mar 2023 – Apr 2024</span></li><li><b>Partner Success Manager</b><span>Jul 2022 – Feb 2023</span></li><li><b>Chief of Staff to CEO (Ryan Wyatt)</b><span>Feb 2022 – Jul 2022</span></li><li><b>Operations Lead, Polygon Studios</b><span>Feb 2021 – Feb 2022</span></li></ul>" },
+        { t: "Haqdarshak", yr: "2019–20", m: "Sep 2019 – Aug 2020", body: "<p><b>Assistant Partnerships Manager</b></p><p>Signed some of India's largest conglomerates and global foundations to deals that delivered government benefits to eligible citizens at scale, through the Haqdarshak platform and operations.</p>" },
+        { t: "Danamojo", yr: "2018–19", m: "Apr 2018 – Aug 2019", body: "<p>Manager, Special Projects.</p>" },
+        { t: "Ernst & Young (EY)", yr: "2016", m: "Apr – Aug 2016", body: "<p>Sell-side M&amp;A for the automobile and capital goods industries.</p>" }
       ] },
     { id: "greatest-hits", title: "Key Projects", sub: "Greatest hits", cover: "covers/hits.jpg", music: { src: "media/music/greatest-hits.mp3", title: "Charlie in the Waterfall", artist: "Nick Panek" },
       kicker: "Compilation · 9 tracks + 1",
@@ -580,8 +588,9 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
   var ARM_REST = 8, ARM_START = 30, ARM_END = 46;
 
   // ---- staff picks
-  $("picks").innerHTML = PICKS.map(function (p) {
-    return '<a class="pick" href="' + p[2] + '" target="_blank" rel="noopener"><span class="src">' + p[0] + '</span><span class="ttl">' + p[1] + '</span></a>';
+  // phones lay the 10 notes out 3 + 4 + 3; the hidden breaks force those rows
+  $("picks").innerHTML = PICKS.map(function (p, i) {
+    return '<a class="pick" href="' + p[2] + '" target="_blank" rel="noopener"><span class="src">' + p[0] + '</span><span class="ttl">' + p[1] + '</span></a>' + (i === 2 || i === 6 ? '<i class="brk" aria-hidden="true"></i>' : '');
   }).join("");
 
   // ---- sleeves
@@ -700,10 +709,10 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
       notes.innerHTML = '<div class="empty"><b>Nothing on the deck yet</b><span>Pick a record from the pile. Its tracklist shows up here.</span></div>';
       return;
     }
-    var html = '<div class="tracks"><h2>' + current.title + '</h2><span class="kicker">' + current.kicker + '</span><button type="button" class="listen" id="listen"></button><ol>';
+    var html = '<div class="tracks"><h2>' + current.title + '</h2><span class="kicker">' + current.kicker + '</span><button type="button" class="listen" id="listen"></button><ol class="rec-' + current.id + '">';
     current.tracks.forEach(function (t, i) {
       var n = t.hidden ? "00" : ((current.id === "work" || current.id === "about" || current.id === "interests") ? "A" : "") + (i + 1);
-      html += '<li' + (t.hidden ? ' class="hidden-track"' : '') + '><button type="button" data-i="' + i + '"' + (t.tag ? ' data-tag="' + t.tag + '"' : '') + (i === currentTrack ? ' aria-current="true"' : '') + '><span class="n">' + n + '</span><span class="t">' + t.t + '<span class="m">' + t.m + '</span></span></button></li>';
+      html += '<li' + (t.hidden ? ' class="hidden-track"' : '') + '><button type="button" data-i="' + i + '"' + (t.tag ? ' data-tag="' + t.tag + '"' : '') + (i === currentTrack ? ' aria-current="true"' : '') + '><span class="n">' + n + '</span><span class="t">' + t.t + (t.yr ? '<span class="yr">' + t.yr + '</span>' : '') + '<span class="m">' + t.m + '</span></span></button></li>';
     });
     html += '</ol></div><div class="detail" id="detail"></div>';
     notes.innerHTML = html;

@@ -18,6 +18,7 @@ Personal website of Ishan Negi, built as a record store. Static site, no build s
 - Background: **"Open shop"**: a dimmed, blurred photo of a record shop (`media/bg/store.jpg` for desktop, `store-sm.jpg` for phones; Anastasia Saldatava on Unsplash, Unsplash licence). Text directly on the photo is cream/gold; physical objects keep their own surfaces. Enabled by `data-bg="open"` on `<html>`.
 - Look is final: **"Listening Booth"** (cork walls, teak shelf, lamp-orange labels, oxblood accents; Rammetto One / Nunito Sans / Courier Prime / Kalam). The turntable is modelled on a walnut-and-black all-in-one deck.
 - Strip EXIF/GPS from any photo before adding it.
+- Track lists show **no numbers**. Work shows each job's years (`yr` field) instead, newest first; on phones Work is one column, the other records a two-column grid (no sideways scrolling). On phones the 10 reading notes sit in rows of 3 + 4 + 3.
 - About Me sits on the deck (not playing) when the page opens. Deep links: `#about`, `#work`, `#greatest-hits`, `#interests`.
 
 ## Changing the site
