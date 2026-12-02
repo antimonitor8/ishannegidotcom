@@ -15,6 +15,7 @@ Personal website of Ishan Negi, built as a record store. Static site, no build s
 - The **shelf never shifts** when a record is picked; the playing record gets a "Now playing" tab and the others dim.
 - Music is **muted by default**; visitors unmute via the turntable's VOL knob, the quiet "Play with sound" link in the notes, or the header button (all kept in sync). Keep the sound control subtle. Never show artist/song credits for the music.
 - Key Projects tracks carry hover labels (`tag`): 1–3 "Strategic Initiatives", 4–9 "Partnerships and Business Development".
+- Background: **"Open shop"**: a dimmed, blurred photo of a record shop (`media/bg/store.jpg` for desktop, `store-sm.jpg` for phones; Anastasia Saldatava on Unsplash, Unsplash licence). Text directly on the photo is cream/gold; physical objects keep their own surfaces. Enabled by `data-bg="open"` on `<html>`.
 - Look is final: **"Listening Booth"** (cork walls, teak shelf, lamp-orange labels, oxblood accents; Rammetto One / Nunito Sans / Courier Prime / Kalam). The turntable is modelled on a walnut-and-black all-in-one deck.
 - Strip EXIF/GPS from any photo before adding it.
 - About Me sits on the deck (not playing) when the page opens. Deep links: `#about`, `#work`, `#greatest-hits`, `#interests`.
