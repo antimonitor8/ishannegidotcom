@@ -413,6 +413,7 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
   html[data-bg="open"] .pile-wrap { background: rgba(28,18,10,.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 }
 </style>
+<script data-goatcounter="https://ishannegi.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="bgphoto" aria-hidden="true"></div>
@@ -593,6 +594,20 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
   var $ = function (id) { return document.getElementById(id); };
   var pile = $("pile"), deck = $("deck"), platter = $("platter"), rod = $("rod"), notes = $("notes"), eject = $("eject"), led = $("led");
   var current = null, currentTrack = 0, sleeves = {}, cued = false;
+
+  // ---- visitor stats (GoatCounter, no cookies). Events show up in the dashboard as paths.
+  function track(path, title) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: path, title: title || path, event: true }); } catch (e) {}
+  }
+  function slug(t) { return String(t).toLowerCase().replace(/<[^>]*>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  // outbound links: receipt, singles, staff picks, albums
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href^='http'], a[href^='mailto:']");
+    if (!a) return;
+    var where = a.closest(".receipt") ? "contact" : a.closest(".single") ? "single" : a.closest(".pick") ? "reading" : a.closest(".lp") ? "album" : "link";
+    var row = a.closest(".receipt .ln"), label = (row ? row.firstElementChild : (a.querySelector("b, .ttl") || a)).textContent.trim() || a.textContent.trim();
+    track(where + "/" + slug(label), where + ": " + label);
+  });
   var ARM_REST = 8, ARM_START = 30, ARM_END = 46;
 
   // ---- staff picks
@@ -678,6 +693,7 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
     var wasCued = cued && current && current.id === rec.id;
     if (current && current.id === rec.id && !wasCued) return;
     cued = false; deck.classList.remove("cued"); eject.textContent = "Lift needle";
+    track("play/" + rec.id, "Played record: " + rec.title);
     var cp = $("cuePlay"); if (cp) cp.remove();
     slots().forEach(function (s) { s.classList.remove("cued"); });
     slots().forEach(function (s) { s.classList.remove("on-deck"); });
@@ -726,7 +742,7 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
     html += '</ol></div><div class="detail" id="detail"></div>';
     notes.innerHTML = html;
     notes.querySelectorAll("li button").forEach(function (btn) {
-      btn.addEventListener("click", function () { selectTrack(+btn.dataset.i); });
+      btn.addEventListener("click", function () { var t = current.tracks[+btn.dataset.i]; track("track/" + current.id + "/" + slug(t.t), "Opened track: " + t.t); selectTrack(+btn.dataset.i); });
     });
     renderDetail();
     if (typeof syncSound === "function") syncSound();
@@ -809,7 +825,7 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
     hb.setAttribute("aria-pressed", on); hb.innerHTML = (on ? SPK_ON : SPK_OFF) + "<span>" + (on ? "Sound on" : "Muted") + "</span>";
     if (lb) { lb.setAttribute("aria-pressed", on); lb.innerHTML = on ? SPK_ON + "<span>Sound on · mute</span>" : SPK_OFF + "<span>Play with sound</span>"; }
   }
-  function toggleSound() { var c = cued; sound.toggle(); if (c && sound.isOn()) load(current, sleeves[current.id]); syncSound(); }
+  function toggleSound() { var c = cued; sound.toggle(); if (sound.isOn()) track("sound/on", "Turned sound on"); if (c && sound.isOn()) load(current, sleeves[current.id]); syncSound(); }
   $("sound").addEventListener("click", toggleSound);
   $("vol").addEventListener("click", toggleSound);
   notes.addEventListener("click", function (e) { if (e.target.closest("#listen")) toggleSound(); });
@@ -833,7 +849,7 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
 
   // ---- copy email (works even where mailto: links don't)
   $("copyEmail").addEventListener("click", function () {
-    var btn = this, addr = "ishannegi@gmail.com";
+    var btn = this, addr = "ishannegi@gmail.com"; track("contact/copy-email", "Copied email");
     var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy email"; }, 1600); };
     try { navigator.clipboard.writeText(addr).then(done, function () { btn.textContent = addr; }); } catch (e) { btn.textContent = addr; }
   });

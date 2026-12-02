@@ -21,5 +21,8 @@ Personal website of Ishan Negi, built as a record store. Static site, no build s
 - Track lists show **no numbers**. The Work record is titled "Work / Education": Side A (jobs) and Side B (education: IIM Bangalore MBA 2014–16, SRCC B.Com (H) 2011–14), each with a small `side` label; entries show years (`yr`) and, for degrees, a small `deg` label instead of numbers, newest first; on phones Work is one column, the other records a two-column grid (no sideways scrolling). On phones the 10 reading notes sit in rows of 3 + 4 + 3.
 - About Me sits on the deck (not playing) when the page opens. Deep links: `#about`, `#work`, `#greatest-hits`, `#interests`.
 
+## Visitor stats
+GoatCounter (code `ishannegi`, dashboard https://ishannegi.goatcounter.com), no cookies. Script tag in `<head>`; custom events via `track(path, title)`: `play/<record>`, `track/<record>/<title>`, `sound/on`, `contact/<linkedin|x|email|copy-email>`, `single/…`, `reading/…`, `album/…`. Localhost visits aren't counted.
+
 ## Changing the site
 Edit `index.html`, check it on desktop and an iPhone-sized viewport, then commit and push to `main`. Pages redeploys in about a minute. Keep these notes up to date in the same commit as any product change.
