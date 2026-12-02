@@ -190,10 +190,14 @@ button { font: inherit; color: inherit; }
 .notes li button[aria-current="true"] { background: var(--ink); color: var(--paper); }
 .notes li button[aria-current="true"] .n { color: var(--mustard); }
 .notes li .n { display: none; }
+.notes li .deg { display: block; font: 400 .66rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mut); margin-top: 1px; }
+.notes li button[aria-current="true"] .deg { color: inherit; opacity: .75; }
 .notes li .yr { float: right; margin-left: 8px; font: 400 .72rem var(--mono); color: var(--mut); line-height: inherit; }
 .notes li button[aria-current="true"] .yr { color: var(--mustard); }
 .notes li .t { font-weight: 600; font-size: .92rem; }
 .notes li .m { display: block; font: .72rem var(--mono); color: inherit; opacity: .7; font-weight: 400; }
+.notes li.side { grid-column: 1 / -1; margin: 10px 18px 4px; padding-top: 8px; border-top: 1px dashed var(--rule); font: 700 .66rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--tomato); }
+.notes li.side:first-child { border-top: 0; margin-top: 2px; padding-top: 0; }
 .notes li.hidden-track button { opacity: .45; font-style: italic; }
 .notes .detail { padding: 18px 22px; min-width: 0; }
 .notes .detail h3 { margin: 0 0 4px; font-size: 1.15rem; text-wrap: balance; }
@@ -327,6 +331,8 @@ button { font: inherit; color: inherit; }
   .notes li .m { display: none; }
   .notes li .t { font-size: .76rem; line-height: 1.2; }
   .notes ol.rec-work { grid-template-columns: 1fr; gap: 4px; }
+  .notes li.side { margin: 8px 0 2px; padding-top: 10px; }
+  .notes li.side:first-child { margin-top: 0; padding-top: 0; }
   .notes .detail { padding: 16px; }
   .board { grid-template-columns: 1fr; gap: 18px; border-width: 8px; padding: 14px 14px 18px; }
   .board-spin { border-left: 0; padding-left: 0; border-top: 2px dashed var(--rule); padding-top: 16px; }
@@ -515,16 +521,18 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
         { t: "How I work", m: "", body: "<p>My work spans high-value dealmaking, executive-level program execution, and acting as a force multiplier for founders and CEOs.</p><p>I work best where product, partnerships and go-to-market meet. I'm as comfortable in a room with engineers as with investors or founders.</p>" },
         { t: "Now playing", m: "2026", body: "<p>At FPV Labs, a physical AI infrastructure provider, where I oversee operations and supply partnerships.</p>" }
       ] },
-    { id: "work", title: "Work", sub: "Discography · 2016–26", cover: "covers/work.jpg", music: { src: "media/music/work.mp3", title: "Neoclassical", artist: "Leberch" },
-      kicker: "LP · 7 tracks",
+    { id: "work", title: "Work / Education", sub: "Discography · 2011–26", cover: "covers/work.jpg", music: { src: "media/music/work.mp3", title: "Neoclassical", artist: "Leberch" },
+      kicker: "LP",
       tracks: [
-        { t: "FPV Labs", yr: "2026–", m: "2026 – now", body: "<p>Physical AI infrastructure provider. I currently oversee operations and supply partnerships.</p>" },
+        { t: "FPV Labs", yr: "2026–", side: "Side A · Work", m: "2026 – now", body: "<p>Physical AI infrastructure provider. I currently oversee operations and supply partnerships.</p>" },
         { t: "Stealth (dermatech)", yr: "2026", m: "Feb 2026 · on pause", body: "<p>Founding team. Currently on an active pause in a personal capacity while we finalise the bench-level chemistry and prototype for a skin health measurement tool for retail.</p><p>The founding team also includes a D2C skincare veteran and a microbiologist currently with the National Institutes of Health in the US.</p>" },
         { t: "Fuel Labs", yr: "2024–25", m: "May 2024 – Aug 2025", body: "<p><b>Ecosystem Strategy Lead</b></p><p>Led strategy and execution for the launch of the Fuel Ignition blockchain, which attracted more than $450 million in deposits.</p>" },
         { t: "Polygon Labs", yr: "2021–24", m: "Feb 2021 – Apr 2024", body: "<p>One of the earliest business hires at Polygon. Over my tenure I launched and grew the NFT and gaming ecosystem, set up the Partner Success team, and launched and managed the provider ecosystem across the Polygon tech suite.</p><p>Four roles in three and a half years:</p><ul class='roles'><li><b>Senior Infrastructure Partnerships Manager</b><span>Mar 2023 – Apr 2024</span></li><li><b>Partner Success Manager</b><span>Jul 2022 – Feb 2023</span></li><li><b>Chief of Staff to CEO (Ryan Wyatt)</b><span>Feb 2022 – Jul 2022</span></li><li><b>Operations Lead, Polygon Studios</b><span>Feb 2021 – Feb 2022</span></li></ul>" },
         { t: "Haqdarshak", yr: "2019–20", m: "Sep 2019 – Aug 2020", body: "<p><b>Assistant Partnerships Manager</b></p><p>Signed some of India's largest conglomerates and global foundations to deals that delivered government benefits to eligible citizens at scale, through the Haqdarshak platform and operations.</p>" },
         { t: "Danamojo", yr: "2018–19", m: "Apr 2018 – Aug 2019", body: "<p>Manager, Special Projects.</p>" },
-        { t: "Ernst & Young (EY)", yr: "2016", m: "Apr – Aug 2016", body: "<p>Sell-side M&amp;A for the automobile and capital goods industries.</p>" }
+        { t: "Ernst & Young (EY)", yr: "2016", m: "Apr – Aug 2016", body: "<p>Sell-side M&amp;A for the automobile and capital goods industries.</p>" },
+        { t: "IIM Bangalore", deg: "MBA", yr: "2014–16", n: "B1", side: "Side B · Education", m: "MBA · 2014 – 2016", body: "<p><b>General Management and Marketing</b></p>" },
+        { t: "SRCC, Delhi University", deg: "Undergrad", yr: "2011–14", n: "B2", m: "Undergrad · 2011 – 2014", body: "<p><b>Bachelor of Commerce (H)</b></p>" }
       ] },
     { id: "greatest-hits", title: "Key Projects", sub: "Greatest hits", cover: "covers/hits.jpg", music: { src: "media/music/greatest-hits.mp3", title: "Charlie in the Waterfall", artist: "Nick Panek" },
       kicker: "Compilation · 9 tracks + 1",
@@ -711,8 +719,9 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
     }
     var html = '<div class="tracks"><h2>' + current.title + '</h2><span class="kicker">' + current.kicker + '</span><button type="button" class="listen" id="listen"></button><ol class="rec-' + current.id + '">';
     current.tracks.forEach(function (t, i) {
-      var n = t.hidden ? "00" : ((current.id === "work" || current.id === "about" || current.id === "interests") ? "A" : "") + (i + 1);
-      html += '<li' + (t.hidden ? ' class="hidden-track"' : '') + '><button type="button" data-i="' + i + '"' + (t.tag ? ' data-tag="' + t.tag + '"' : '') + (i === currentTrack ? ' aria-current="true"' : '') + '><span class="n">' + n + '</span><span class="t">' + t.t + (t.yr ? '<span class="yr">' + t.yr + '</span>' : '') + '<span class="m">' + t.m + '</span></span></button></li>';
+      var n = t.n || (t.hidden ? "00" : ((current.id === "work" || current.id === "about" || current.id === "interests") ? "A" : "") + (i + 1));
+      if (t.side) html += '<li class="side" aria-hidden="true">' + t.side + '</li>';
+      html += '<li' + (t.hidden ? ' class="hidden-track"' : '') + '><button type="button" data-i="' + i + '"' + (t.tag ? ' data-tag="' + t.tag + '"' : '') + (i === currentTrack ? ' aria-current="true"' : '') + '><span class="n">' + n + '</span><span class="t">' + t.t + (t.yr ? '<span class="yr">' + t.yr + '</span>' : '') + (t.deg ? '<span class="deg">' + t.deg + '</span>' : '') + '<span class="m">' + t.m + '</span></span></button></li>';
     });
     html += '</ol></div><div class="detail" id="detail"></div>';
     notes.innerHTML = html;
@@ -725,7 +734,7 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
   function updateLcd() {
     var l = $("lcd"); if (!l) return;
     if (!current) { l.textContent = "No record"; return; }
-    var t = current.tracks[currentTrack], n = t.hidden ? "00" : ((current.id === "greatest-hits") ? "" : "A") + (currentTrack + 1);
+    var t = current.tracks[currentTrack], n = t.n || (t.hidden ? "00" : ((current.id === "greatest-hits") ? "" : "A") + (currentTrack + 1));
     l.textContent = cued ? "Ready · " + current.title : "▶ " + current.title + " · " + n;
   }
   function renderDetail() {
