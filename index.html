@@ -452,7 +452,7 @@ button { font: inherit; color: inherit; }
       tracks: [
         { t: "Who I am", m: "Intro", body: "<p>I'm a strategy, partnerships and growth operator. Over the last 9+ years, I've built new functions and programs from the ground up at high-growth technology companies and early-stage startups.</p>" },
         { t: "What I've built", m: "200+ partners · $450M+", body: "<p>I've stood up partnership functions across orgs, built ecosystems spanning 200+ technology partners, and designed user growth programs that drove $450M+ in platform value.</p>" },
-        { t: "How I work", m: "Builder, not advisor", body: "<p>My work spans high-value dealmaking, executive-level program execution, and acting as a force multiplier for founders and CEOs.</p><p>I work best where product, partnerships and go-to-market meet. I'm as comfortable in a room with engineers as with investors or founders, and I'd rather build than advise.</p>" },
+        { t: "How I work", m: "", body: "<p>My work spans high-value dealmaking, executive-level program execution, and acting as a force multiplier for founders and CEOs.</p><p>I work best where product, partnerships and go-to-market meet. I'm as comfortable in a room with engineers as with investors or founders.</p>" },
         { t: "Now playing", m: "2026", body: "<p>At FPV Labs, a physical AI infrastructure provider, where I oversee operations and supply partnerships.</p>" }
       ] },
     { id: "work", title: "Work", sub: "Discography · 2016–26", cover: "covers/work.jpg", music: { src: "media/music/work.mp3", title: "Neoclassical", artist: "Leberch" },
@@ -670,7 +670,7 @@ button { font: inherit; color: inherit; }
   function renderDetail() {
     updateLcd();
     var t = current.tracks[currentTrack];
-    $("detail").innerHTML = '<h3>' + t.t + '</h3><span class="metric">' + t.m + '</span>' + t.body;
+    $("detail").innerHTML = '<h3>' + t.t + '</h3>' + (t.m ? '<span class="metric">' + t.m + '</span>' : '<span class="metric" aria-hidden="true"></span>') + t.body;
   }
   function selectTrack(i) {
     currentTrack = i;
