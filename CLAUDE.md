@@ -13,7 +13,8 @@ Personal website of Ishan Negi, built as a record store. Static site, no build s
 - **Fuel** figure is "$450M+" everywhere.
 - The **desktop liner-notes box must be exactly the turntable's height**. Fit content by compacting, never by growing the box.
 - The **shelf never shifts** when a record is picked; the playing record gets a "Now playing" tab and the others dim.
-- Music is **muted by default**; visitors unmute. Never show artist/song credits for the music.
+- Music is **muted by default**; visitors unmute via the turntable's VOL knob, the quiet "Play with sound" link in the notes, or the header button (all kept in sync). Keep the sound control subtle. Never show artist/song credits for the music.
+- Key Projects tracks carry hover labels (`tag`): 1–3 "Strategic Initiatives", 4–9 "Partnerships and Business Development".
 - Look is final: **"Listening Booth"** (cork walls, teak shelf, lamp-orange labels, oxblood accents; Rammetto One / Nunito Sans / Courier Prime / Kalam). The turntable is modelled on a walnut-and-black all-in-one deck.
 - Strip EXIF/GPS from any photo before adding it.
 - About Me sits on the deck (not playing) when the page opens. Deep links: `#about`, `#work`, `#greatest-hits`, `#interests`.
