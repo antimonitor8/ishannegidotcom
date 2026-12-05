@@ -281,6 +281,23 @@ button { font: inherit; color: inherit; }
 .listen-link { display: inline-block; font: 700 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--paper); background: var(--ink); padding: 5px 10px; border-radius: 999px; text-decoration: none; }
 .crate-cap small { margin-top: 6px; font: .68rem var(--mono); color: var(--mut); }
 
+/* reading list: mixtape J-card */
+.tape { position: relative; display: grid; grid-template-columns: 54px minmax(0, 1fr); background: #fbf6ea; border-radius: 4px; box-shadow: 0 8px 22px rgba(0,0,0,.28), inset 0 0 0 1px rgba(0,0,0,.08); overflow: hidden; transform: rotate(-.6deg); }
+.tape .spine { background: #96291a; color: #fbe3c2; writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; justify-content: space-between; padding: 14px 0; font: 700 .72rem var(--mono); letter-spacing: .22em; text-transform: uppercase; }
+.tape .spine b { font: 400 1.25rem var(--hand); letter-spacing: 0; text-transform: none; color: #fff; }
+.tape .inner { padding: 14px 20px 16px; background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgba(59,110,165,.22) 31px 32px); }
+.tape .head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 2px solid #96291a; padding-bottom: 6px; margin-bottom: 4px; }
+.tape .head b { font: 700 1.5rem var(--hand); color: #2a1d12; }
+.tape .head span { font: .66rem var(--mono); color: #6b5440; text-transform: uppercase; letter-spacing: .1em; }
+.tape .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+.tape .side h4 { margin: 6px 0 0; font: 700 .7rem var(--mono); color: #96291a; letter-spacing: .16em; text-transform: uppercase; height: 26px; display: flex; align-items: end; }
+.tape ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+.tape li a { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: baseline; min-height: 32px; text-decoration: none; color: #2a1d12; padding: 4px 0; }
+.tape li a::before { counter-increment: t; content: counter(t, decimal-leading-zero); font: .66rem var(--mono); color: #96291a; }
+.tape li .tt { font: 700 1.02rem/1.15 var(--hand); }
+.tape li .so { display: block; font: .6rem var(--mono); color: #6b5440; text-transform: uppercase; letter-spacing: .08em; margin-top: 1px; }
+.tape li a:hover .tt { color: #96291a; text-decoration: underline; text-decoration-thickness: 1px; }
+
 .singles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 .single { display: block; text-decoration: none; color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; padding: 12px; transition: transform .2s, box-shadow .2s; }
 .single:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
@@ -366,6 +383,12 @@ button { font: inherit; color: inherit; }
   .board-spin { border-left: 0; padding-left: 0; border-top: 2px dashed var(--rule); padding-top: 16px; }
   .board-label { font-size: 1.15rem; margin-bottom: 6px; }
   .board .picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 6px; padding-top: 4px; }
+  .tape { grid-template-columns: 38px minmax(0, 1fr); }
+  .tape .spine b { font-size: 1rem; }
+  .tape .inner { padding: 10px 12px 12px; }
+  .tape .head span { display: none; }
+  .tape .sides { grid-template-columns: 1fr; }
+  .tape li .tt { font-size: .95rem; }
   .board .picks .brk { display: block; flex-basis: 100%; height: 0; }
   .board .pick { flex: 0 0 calc(25% - 5px); margin-bottom: 8px; padding: 6px 5px 8px; border-top-width: 5px; min-height: 96px; }
   .board .pick .src { display: block; font-size: .48rem; letter-spacing: 0; line-height: 1.25; }
@@ -506,7 +529,7 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
     <section class="aisle" id="staff-picks">
       <h2><span class="divider">Staff picks</span> <small>What I'm reading and playing.</small></h2>
       <div class="board">
-        <div class="board-read"><h3 class="board-label">Reading</h3><div class="picks" id="picks"></div></div>
+        <div class="board-read"><h3 class="board-label">Reading</h3><div class="tape-wrap" id="picks"></div></div>
         <div class="board-spin"><h3 class="board-label">Albums on rotation</h3>
         <div class="crate" id="crate" aria-label="Albums on rotation"></div>
         <div class="crate-cap" id="crateCap" aria-live="polite"></div>
@@ -629,17 +652,24 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href^='http'], a[href^='mailto:']");
     if (!a) return;
-    var where = a.closest(".receipt") ? "contact" : a.closest(".single") ? "single" : a.closest(".pick") ? "reading" : a.closest(".lp, .crate-cap, .listen-link") ? "album" : "link";
-    var row = a.closest(".receipt .ln"), label = (row ? row.firstElementChild : (a.querySelector("b, .ttl") || a)).textContent.trim() || a.textContent.trim();
+    var where = a.closest(".receipt") ? "contact" : a.closest(".single") ? "single" : a.closest(".pick, .tape") ? "reading" : a.closest(".lp, .crate-cap, .listen-link") ? "album" : "link";
+    var row = a.closest(".receipt .ln"), label = (row ? row.firstElementChild : (a.querySelector("b, .ttl, .tt") || a)).textContent.trim() || a.textContent.trim();
     track(where + "/" + slug(label), where + ": " + label);
   });
   var ARM_REST = 8, ARM_START = 30, ARM_END = 46;
 
   // ---- staff picks
-  // phones lay the 10 notes out 3 + 4 + 3; the hidden breaks force those rows
-  $("picks").innerHTML = PICKS.map(function (p, i) {
-    return '<a class="pick" href="' + p[2] + '" target="_blank" rel="noopener"><span class="src">' + p[0] + '</span><span class="ttl">' + p[1] + '</span></a>' + (i === 2 || i === 6 ? '<i class="brk" aria-hidden="true"></i>' : '');
-  }).join("");
+  // reading list as a mixtape J-card: Side A = 5 newest, Side B = the rest; the spine shows this month
+  (function () {
+    function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function side(name, list) {
+      return '<div class="side"><h4>' + name + '</h4><ol>' + list.map(function (p) {
+        return '<li><a href="' + p[2] + '" target="_blank" rel="noopener"><span><span class="tt">' + esc(p[1]) + '</span><span class="so">' + esc(p[0]) + '</span></span></a></li>';
+      }).join("") + '</ol></div>';
+    }
+    var d = new Date(), mon = d.toLocaleString("en-GB", { month: "short" }) + " ’" + String(d.getFullYear()).slice(2);
+    $("picks").innerHTML = '<div class="tape"><div class="spine"><span>Reading mix</span><b>' + mon + '</b></div><div class="inner"><div class="head"><b>Reading mix</b><span>' + PICKS.length + ' tracks · newest first</span></div><div class="sides">' + side("Side A · new", PICKS.slice(0, 5)) + side("Side B", PICKS.slice(5)) + '</div></div></div>';
+  })();
 
 
   // ---- albums on rotation (front of the crate first). Colour = the vinyl pulled up behind the sleeve.
