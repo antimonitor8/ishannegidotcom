@@ -21,6 +21,8 @@ Personal website of Ishan Negi, built as a record store. Static site, no build s
 - Track lists show **no numbers**. The Work record is titled "Work / Education": Side A (jobs) and Side B (education: IIM Bangalore MBA 2014–16, SRCC B.Com (H) 2011–14), each with a small `side` label; entries show years (`yr`) and, for degrees, a small `deg` label instead of numbers, newest first; on phones Work is one column, the other records a two-column grid (no sideways scrolling).
 - About Me sits on the deck (not playing) when the page opens. Deep links: `#about`, `#work`, `#greatest-hits`, `#interests`.
 
+- **New arrivals · "Now showing"**: the side projects (Ninety, Music Radar, Morning Servo) are gig posters (`.posters`): small genre line, big name, one-colour screenshot (full colour on hover), the full original description, schedule + "Built by Ishan", and one ticket-stub CTA ("Admit one · Free" + "Open <name> ↗"). No repeated tear-off tabs.
+
 ## Visitor stats
 GoatCounter (code `ishannegi`, dashboard https://ishannegi.goatcounter.com), no cookies. Script tag in `<head>`; custom events via `track(path, title)`: `play/<record>`, `track/<record>/<title>`, `sound/on`, `contact/<linkedin|x|email|copy-email>`, `single/…`, `reading/…`, `album/…`. Localhost visits aren't counted.
 

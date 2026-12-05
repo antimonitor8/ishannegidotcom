@@ -298,6 +298,28 @@ button { font: inherit; color: inherit; }
 .tape li .so { display: block; font: .6rem var(--mono); color: #6b5440; text-transform: uppercase; letter-spacing: .08em; margin-top: 1px; }
 .tape li a:hover .tt { color: #96291a; text-decoration: underline; text-decoration-thickness: 1px; }
 
+/* new arrivals: gig posters stapled to the wall, each with a ticket-stub CTA */
+.posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; padding: 10px 6px 0; }
+.poster { position: relative; display: flex; flex-direction: column; text-decoration: none; color: #1d140c; background: #f3ead6; padding: 16px 16px 0; box-shadow: 0 14px 30px rgba(0,0,0,.45); transform: rotate(var(--r, -1.5deg)); transition: transform .2s; }
+.poster:nth-child(2) { --r: 1.2deg; } .poster:nth-child(3) { --r: -.6deg; }
+.poster:hover { transform: rotate(0) translateY(-4px); }
+.poster::before, .poster::after { content: ""; position: absolute; top: 8px; width: 16px; height: 4px; background: linear-gradient(#ddd, #888); box-shadow: 0 1px 1px rgba(0,0,0,.4); }
+.poster::before { left: 10px; transform: rotate(-20deg); } .poster::after { right: 10px; transform: rotate(18deg); }
+.poster .pre { font: 700 .7rem var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--c); filter: brightness(.8); }
+.poster .big { display: block; font: 400 2.3rem/.95 var(--display); color: #1d140c; margin: 6px 0 10px; letter-spacing: -.01em; }
+.poster .img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--c); }
+.poster .img img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; filter: grayscale(1) contrast(1.25); mix-blend-mode: multiply; transition: filter .3s, mix-blend-mode .3s; }
+.poster:hover .img img { filter: none; mix-blend-mode: normal; }
+.poster .sub { font-size: .95rem; color: #3b2b1c; line-height: 1.35; margin: 12px 0 14px; }
+.poster .when { margin-top: auto; padding-top: 6px; border-top: 2px solid #1d140c; display: flex; justify-content: space-between; font: 700 .68rem var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.poster .stub { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px -16px 0; padding: 12px 16px 14px; border-top: 2px dashed #8a7356; background: #ece0c6; position: relative; }
+.poster .stub::before, .poster .stub::after { content: ""; position: absolute; top: -9px; width: 16px; height: 16px; border-radius: 50%; background: var(--notch, #20140b); }
+.poster .stub::before { left: -8px; } .poster .stub::after { right: -8px; }
+.poster .adm { font: 700 .72rem/1.1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #3a2a1c; }
+.poster .adm small { display: block; font-weight: 400; letter-spacing: .1em; color: #6b5440; margin-top: 2px; }
+.poster .go { font: 700 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #fffaf0; background: #1d140c; padding: 8px 12px; border-radius: 999px; white-space: nowrap; box-shadow: 0 3px 0 var(--c); transition: background .2s; }
+.poster:hover .go { background: var(--c); color: #1d140c; box-shadow: 0 3px 0 #1d140c; }
+
 .singles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 .single { display: block; text-decoration: none; color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; padding: 12px; transition: transform .2s, box-shadow .2s; }
 .single:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
@@ -383,6 +405,8 @@ button { font: inherit; color: inherit; }
   .board-spin { border-left: 0; padding-left: 0; border-top: 2px dashed var(--rule); padding-top: 16px; }
   .board-label { font-size: 1.15rem; margin-bottom: 6px; }
   .board .picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 6px; padding-top: 4px; }
+  .posters { grid-template-columns: 1fr; gap: 26px; padding: 6px 8px 0; }
+  .poster .big { font-size: 2rem; }
   .tape { grid-template-columns: 38px minmax(0, 1fr); }
   .tape .spine b { font-size: 1rem; }
   .tape .inner { padding: 10px 12px 12px; }
@@ -518,11 +542,11 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
 
   <div class="floor">
     <section class="aisle">
-      <h2><span class="divider">New arrivals</span> 7-inch singles <small>Things I've built on the side for myself.</small></h2>
-      <div class="singles">
-        <a class="single" href="https://ninety-football.vercel.app" target="_blank" rel="noopener" style="--c:#c8322b"><div class="art"><div class="seven"></div><img src="media/apps/ninety.jpg" alt="Screenshot of Ninety" loading="lazy"></div><div><b>Ninety</b><span>Football recaps, for when I'm short on time but want something more than raw stats and scorelines.</span><em>Out now</em></div></a>
-        <a class="single" href="https://antimonitor8.github.io/release-radar/" target="_blank" rel="noopener" style="--c:#e9b949"><div class="art"><div class="seven"></div><img src="media/apps/radar.jpg" alt="Screenshot of Ishan's Music Radar" loading="lazy"></div><div><b>Ishan's Music Radar</b><span>A tracker for fresh shoegaze, post-rock, deathcore, black metal and experimental music.</span><em>Out now</em></div></a>
-        <a class="single" href="https://antimonitor8.github.io/morning-servo/" target="_blank" rel="noopener" style="--c:#6f9c8a"><div class="art"><div class="seven"></div><img src="media/apps/servo.jpg" alt="Screenshot of The Morning Servo" loading="lazy"></div><div><b>The Morning Servo</b><span>AI and robotics news, delivered to my phone at 8am every day.</span><em>Out now</em></div></a>
+      <h2><span class="divider">New arrivals</span> Now showing <small>Things I've built on the side for myself.</small></h2>
+      <div class="posters">
+        <a class="poster" href="https://ninety-football.vercel.app" target="_blank" rel="noopener" style="--c:#c8322b"><div class="pre">Football · Free entry</div><b class="big">Ninety</b><div class="img"><img src="media/apps/ninety.jpg" alt="Screenshot of Ninety" loading="lazy"></div><p class="sub">Football recaps, for when I'm short on time but want something more than raw stats and scorelines.</p><div class="when"><span>Every matchday</span><span>Built by Ishan</span></div><div class="stub"><span class="adm">Admit one<small>Free</small></span><span class="go">Open Ninety ↗</span></div></a>
+        <a class="poster" href="https://antimonitor8.github.io/release-radar/" target="_blank" rel="noopener" style="--c:#e9b949"><div class="pre">New music · Free entry</div><b class="big">Music Radar</b><div class="img"><img src="media/apps/radar.jpg" alt="Screenshot of Ishan's Music Radar" loading="lazy"></div><p class="sub">A tracker for fresh shoegaze, post-rock, deathcore, black metal and experimental music.</p><div class="when"><span>Daily</span><span>Built by Ishan</span></div><div class="stub"><span class="adm">Admit one<small>Free</small></span><span class="go">Open Music Radar ↗</span></div></a>
+        <a class="poster" href="https://antimonitor8.github.io/morning-servo/" target="_blank" rel="noopener" style="--c:#6f9c8a"><div class="pre">AI + robotics · Free entry</div><b class="big">The Morning Servo</b><div class="img"><img src="media/apps/servo.jpg" alt="Screenshot of The Morning Servo" loading="lazy"></div><p class="sub">AI and robotics news, delivered to my phone at 8am every day.</p><div class="when"><span>Daily · 8am</span><span>Built by Ishan</span></div><div class="stub"><span class="adm">Admit one<small>Free</small></span><span class="go">Open Morning Servo ↗</span></div></a>
       </div>
     </section>
 
@@ -652,8 +676,8 @@ html[data-bg="open"] .receipt { box-shadow: 0 14px 34px rgba(0,0,0,.5); }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href^='http'], a[href^='mailto:']");
     if (!a) return;
-    var where = a.closest(".receipt") ? "contact" : a.closest(".single") ? "single" : a.closest(".pick, .tape") ? "reading" : a.closest(".lp, .crate-cap, .listen-link") ? "album" : "link";
-    var row = a.closest(".receipt .ln"), label = (row ? row.firstElementChild : (a.querySelector("b, .ttl, .tt") || a)).textContent.trim() || a.textContent.trim();
+    var where = a.closest(".receipt") ? "contact" : a.closest(".single, .poster") ? "single" : a.closest(".pick, .tape") ? "reading" : a.closest(".lp, .crate-cap, .listen-link") ? "album" : "link";
+    var row = a.closest(".receipt .ln"), label = (row ? row.firstElementChild : (a.querySelector(".big, b, .ttl, .tt") || a)).textContent.trim() || a.textContent.trim();
     track(where + "/" + slug(label), where + ": " + label);
   });
   var ARM_REST = 8, ARM_START = 30, ARM_END = 46;
